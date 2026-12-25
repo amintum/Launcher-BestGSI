@@ -171,8 +171,6 @@ class Runtime(
     }
     val updates = SystemUpdates(proot, pacman, agents)
 
-    val launcherUpdates = LauncherUpdates(context)
-
     val announcements = dev.bestgsi.launcher.net.Announcements(context)
     val gitHubStars = dev.bestgsi.launcher.net.GitHubStars(context)
     val hallOfFame = dev.bestgsi.launcher.ui.settings.HallOfFamePosts(context)
@@ -525,7 +523,6 @@ class Runtime(
 
     fun checkUpdates() {
         if (linux) scope.launch { updates.check(force = true) }
-        launcherUpdates.check(force = true)
     }
 
     fun updateSystem() {

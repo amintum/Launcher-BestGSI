@@ -255,11 +255,7 @@ private fun UpdatesBox(
     val updates = runtime.updates
     val engine = runtime.widgets
     val markets = engine.markets
-    val launcher = runtime.launcherUpdates
-    // Out here: Play's screen answers after the launcher section may have gone.
-    val playScreen = rememberLauncherForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { launcher.onResult(it.resultCode) }
     if (linux) LaunchedEffect(Unit) { updates.check() }
-    LaunchedEffect(Unit) { launcher.check() }
     LaunchedEffect(Unit) {
         withContext(Dispatchers.IO) { markets.forEach { it.load() } }
         markets.forEach { it.refreshIfStale() }
@@ -267,20 +263,14 @@ private fun UpdatesBox(
     val linuxPending = linux && (updates.pending?.count ?: 0) > 0
     val pending = markets.flatMap { m -> m.updates.map { m to it } }
     val (held, ready) = pending.partition { (m, e) -> m.edited(e) }
-    val busy = updates.job is JobState.Working || updates.checking || engine.updating || markets.any { it.loading } || launcher.checking
+    val busy = updates.job is JobState.Working || updates.checking || engine.updating || markets.any { it.loading }
     val widgets = pending.isNotEmpty() || engine.updating || engine.updateError != null
-    val launcherShown = launcher.available || launcher.failed
-    if (!linux && !widgets && !launcherShown) return
+    if (!linux && !widgets) return
     Column(
         Modifier.padding(bottom = 8.dp).card(),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            val title =
-                when {
-                    linux -> R.string.settings_system_updates
-                    widgets -> R.string.settings_widget_updates
-                    else -> R.string.settings_launcher_updates
-                }
+            val title = if (linux) R.string.settings_system_updates else R.string.settings_widget_updates
             BasicText(stringResource(title), Modifier.weight(1f), style = Mono.copy(fontSize = TextSize.Item))
             when {
                 busy -> {}
@@ -289,7 +279,7 @@ private fun UpdatesBox(
                         runtime.updateSystem()
                         engine.updateAll()
                     }
-                linuxPending || ready.isNotEmpty() || launcher.available -> {}
+                linuxPending || ready.isNotEmpty() -> {}
                 // A composition scope would cancel the check: this branch leaves composition as soon as checking starts.
                 else ->
                     BracketAction(stringResource(R.string.settings_check), Palette.muted) {
@@ -301,14 +291,6 @@ private fun UpdatesBox(
         if (linux) LinuxUpdatesRows(runtime)
         if (linux && widgets) BasicText(stringResource(R.string.settings_widget_updates), Modifier.padding(top = 8.dp), style = Mono.copy(fontSize = TextSize.Item))
         if (widgets) WidgetUpdatesRows(engine, markets, ready, held)
-        if (launcherShown && (linux || widgets)) BasicText(stringResource(R.string.settings_launcher_updates), Modifier.padding(top = 8.dp), style = Mono.copy(fontSize = TextSize.Item))
-        if (launcherShown) {
-            // Play restarts the launcher, which would cut a running system or widget update off halfway.
-            val launcherReady = launcher.available && !busy
-            val line = launcher.version?.let { stringResource(R.string.settings_launcher_update_github, BuildConfig.VERSION_NAME, it) } ?: stringResource(R.string.settings_launcher_update_available)
-            if (launcher.available) UpdateLines(listOf(line), launcherReady) { launcher.start(playScreen) }
-            if (launcher.failed) BasicText(stringResource(R.string.settings_launcher_update_failed), style = Mono.copy(color = Palette.red, fontSize = TextSize.Small))
-        }
     }
 }
 

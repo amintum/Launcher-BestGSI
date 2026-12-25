@@ -1,5 +1,4 @@
 6 app/build.gradle.kts
-2 app/src/foss/kotlin/dev/bestgsi/launcher/LauncherUpdates.kt
 4 app/src/main/assets/aur/install.sh
 2 app/src/main/assets/bwrap-shim.sh
 8 app/src/main/assets/omalauncher-link.sh
@@ -116,7 +115,7 @@
 4 app/src/main/kotlin/dev/bestgsi/launcher/ui/settings/LinkComputer.kt
 1 app/src/main/kotlin/dev/bestgsi/launcher/ui/settings/LinuxScreen.kt
 2 app/src/main/kotlin/dev/bestgsi/launcher/ui/settings/PermissionsScreen.kt
-3 app/src/main/kotlin/dev/bestgsi/launcher/ui/settings/SettingsScreen.kt
+2 app/src/main/kotlin/dev/bestgsi/launcher/ui/settings/SettingsScreen.kt
 2 app/src/main/kotlin/dev/bestgsi/launcher/ui/settings/Setup.kt
 3 app/src/main/kotlin/dev/bestgsi/launcher/ui/settings/StyleScreen.kt
 2 app/src/main/kotlin/dev/bestgsi/launcher/ui/settings/ThemeCatalogScreen.kt
@@ -190,7 +189,6 @@
 8 app/src/main/kotlin/dev/bestgsi/launcher/widgets/runtime/WidgetImages.kt
 28 app/src/main/kotlin/dev/bestgsi/launcher/widgets/runtime/WidgetInstance.kt
 1 app/src/main/kotlin/dev/bestgsi/launcher/widgets/runtime/WsInbox.kt
-1 app/src/play/kotlin/dev/bestgsi/launcher/LauncherUpdates.kt
 2 app/src/test/kotlin/dev/bestgsi/launcher/apps/IconPackTest.kt
 4 app/src/test/kotlin/dev/bestgsi/launcher/linux/AgentsTest.kt
 8 app/src/test/kotlin/dev/bestgsi/launcher/linux/ComputerLinkTest.kt
