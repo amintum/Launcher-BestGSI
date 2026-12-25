@@ -82,6 +82,7 @@ class OmarchyTheme(
         dir
             ?.listFiles { f -> f.extension.lowercase() in IMAGE_EXTENSIONS && f.isFile && !f.isLink() }
             .orEmpty()
+            .filterNot { name == "tokyo-night" && it.name == "0-liftoff.webp" }
             .sortedBy { it.name }
 }
 

@@ -64,6 +64,7 @@
 8 app/src/main/kotlin/dev/bestgsi/launcher/terminal/TerminalKeyboard.kt
 10 app/src/main/kotlin/dev/bestgsi/launcher/terminal/TerminalSession.kt
 10 app/src/main/kotlin/dev/bestgsi/launcher/terminal/Vt.kt
+1 app/src/main/kotlin/dev/bestgsi/launcher/theme/DeviceWallpaper.kt
 35 app/src/main/kotlin/dev/bestgsi/launcher/theme/GuestThemeConfig.kt
 8 app/src/main/kotlin/dev/bestgsi/launcher/theme/OmarchyRelease.kt
 24 app/src/main/kotlin/dev/bestgsi/launcher/theme/OmarchyTheme.kt

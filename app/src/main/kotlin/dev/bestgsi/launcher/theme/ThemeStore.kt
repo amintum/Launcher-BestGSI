@@ -24,6 +24,7 @@ import dev.bestgsi.launcher.system.assetText
 import dev.bestgsi.launcher.ui.Palette
 import dev.bestgsi.launcher.ui.decodeForScreen
 import dev.bestgsi.launcher.upgrade.appStamp
+import dev.bestgsi.launcher.upgrade.writeAtomically
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
@@ -178,6 +179,14 @@ class ThemeStore(
         if (pick is WallpaperPick.Animated) prefs.edit { putString(LAST_ANIMATED, pick.file) }
         style.update { it.withWallpaper(place, pick) }
         if (place == WallpaperPlace.Home && pick is WallpaperPick.Image) pick.name?.let { current?.backgroundNamed(it) }?.let { showBackground(it) }
+        mirrorDeviceWallpaper((pick as? WallpaperPick.Image)?.name?.let { current?.backgroundNamed(it) } ?: background)
+    }
+
+    private var deviceWallpaper: File? = null
+
+    private suspend fun mirrorDeviceWallpaper(file: File?) {
+        if (file == null || file == deviceWallpaper) return
+        if (DeviceWallpaper.apply(context, file)) deviceWallpaper = file
     }
 
     fun lockLikeHome() = style.update { it.with(Style.LOCK_WALLPAPER, null) }
@@ -201,7 +210,28 @@ class ThemeStore(
         }
     }
 
+    private fun seedBundled() {
+        runCatching {
+            val theme = DEFAULT_THEME
+            val colors = context.assets.open("bundled/$theme/colors.toml").use { it.readBytes() }
+            val colorsFile = File(dirs.user, "$theme/colors.toml")
+            if (!colorsFile.isFile) writeAtomically(colorsFile, colors)
+            val cosmic = context.assets.open("bundled/$theme/backgrounds/1-cosmic.webp").use { it.readBytes() }
+            val cosmicFile = File(dirs.backgrounds, "$theme/1-cosmic.webp")
+            if (!cosmicFile.isFile) writeAtomically(cosmicFile, cosmic)
+        }.onFailure { Log.w(TAG, "bundled default theme not seeded", it) }
+    }
+
+    suspend fun applyOfflineDefaults() {
+        val theme = bundled.firstOrNull { it.name == DEFAULT_THEME } ?: return
+        pick(theme)
+        withContext(Dispatchers.IO) { seedBundled() }
+        rescan()
+        applyPicked()
+    }
+
     private suspend fun restoreSaved() {
+        withContext(Dispatchers.IO) { seedBundled() }
         themes = withContext(Dispatchers.IO) { scan() }
         val theme = themes.firstOrNull { it.name == picked } ?: return
         current = theme
@@ -418,6 +448,7 @@ class ThemeStore(
         background = file
         wallpaper = if (liveWallpaperActive) null else decodeWallpaper(file)
         if (file != null && isLinux()) withContext(Dispatchers.IO) { guest.linkBackground(file) }
+        mirrorDeviceWallpaper(file)
         changeListeners.forEach { it() }
     }
 
@@ -496,7 +527,7 @@ class ThemeStore(
 
         private const val RENDERED_BY = "rendered_by"
         private const val LAST_ANIMATED = "last_animated"
-        private const val DEFAULT_THEME = "tokyo-night"
+        const val DEFAULT_THEME = "tokyo-night"
 
         val changeListeners = CopyOnWriteArraySet<() -> Unit>()
 

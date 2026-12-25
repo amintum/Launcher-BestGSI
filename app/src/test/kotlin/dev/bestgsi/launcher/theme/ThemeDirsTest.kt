@@ -56,6 +56,16 @@ class ThemeDirsTest {
         assertEquals(listOf("0-extra.webp"), theme.backgrounds().filter(theme::isExtraBackground).map { it.name })
     }
 
+    @Test fun tokyoNightHidesRocketAndShowsBundledCosmicFirst() {
+        write("builtin/tokyo-night/colors.toml", colors("#1a1b26"))
+        write("builtin/tokyo-night/backgrounds/0-liftoff.webp")
+        write("builtin/tokyo-night/backgrounds/1-winding-road.webp")
+        write("backgrounds/tokyo-night/1-cosmic.webp")
+        val theme = dirs.load("tokyo-night")!!
+        assertEquals(listOf("1-cosmic.webp", "1-winding-road.webp"), theme.backgrounds().map { it.name })
+        assertNull(theme.backgroundNamed("0-liftoff.webp"))
+    }
+
     @Test fun overrideWithoutColorsKeepsBuiltInColors() {
         write("builtin/nord/colors.toml", colors("#2e3440"))
         write("user/nord/backgrounds/2.png")

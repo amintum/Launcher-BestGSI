@@ -14,7 +14,8 @@ bgref=$(sed -n 's/.*const val BACKGROUNDS_REF = "\([0-9a-f]*\)".*/\1/p' "$store"
 out=app/src/main/assets/themes
 backgrounds=app/src/main/assets/theme-backgrounds.txt
 files=app/src/main/assets/omarchy-files.txt
-rm -rf "$out" && mkdir -p "$out"
+bundled=app/src/main/assets/bundled/tokyo-night
+rm -rf "$out" "$bundled" && mkdir -p "$out" "$bundled/backgrounds"
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 mkdir "$tmp/omarchy" "$tmp/backgrounds"
@@ -32,7 +33,7 @@ themes=$(cd "$tmp/omarchy/themes" && for d in */; do d=${d%/}; [ -f "$d/colors.t
       while IFS= read -r f; do echo "$(wc -c < "$f" | tr -d ' ') $f"; done)
     for name in $themes; do
       [ -d "$tmp/backgrounds/$name" ] || continue
-      (cd "$tmp/backgrounds" && find "$name" -type f | while IFS= read -r f; do
+      (cd "$tmp/backgrounds" && find "$name" -type f ! -path 'tokyo-night/0-liftoff.webp' | while IFS= read -r f; do
         echo "$(wc -c < "$f" | tr -d ' ') themes/$name/backgrounds/${f#"$name"/}"
       done)
     done
@@ -42,9 +43,11 @@ themes=$(cd "$tmp/omarchy/themes" && for d in */; do d=${d%/}; [ -f "$d/colors.t
 for name in $themes; do
   cp "$tmp/omarchy/themes/$name/colors.toml" "$out/$name.toml"
   # The launcher shows a theme's backgrounds sorted by name and applies the first one.
-  first=$(ls "$tmp/backgrounds/$name" 2>/dev/null | grep -iE '\.(jpe?g|png|webp)$' | LC_ALL=C sort | head -1 || true)
+  first=$(ls "$tmp/backgrounds/$name" 2>/dev/null | grep -iE '\.(jpe?g|png|webp)$' | grep -v '^0-liftoff\.webp$' | LC_ALL=C sort | head -1 || true)
   [ -n "$first" ] && echo "$name $first" >> "$backgrounds"
 done
+cp "$tmp/omarchy/themes/tokyo-night/colors.toml" "$bundled/colors.toml"
+cp "$tmp/backgrounds/ethereal/1-cosmic.webp" "$bundled/backgrounds/1-cosmic.webp"
 ls "$out"
 cat "$backgrounds"
 echo "$(($(wc -l < "$files") - 2)) files to download"

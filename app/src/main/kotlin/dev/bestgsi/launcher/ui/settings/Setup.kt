@@ -1,5 +1,8 @@
 package dev.bestgsi.launcher.ui.settings
 
+import android.net.ConnectivityManager
+import android.net.Network
+import android.net.NetworkCapabilities
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateFloatAsState
@@ -27,6 +30,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -36,6 +40,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -86,7 +91,14 @@ internal fun SetupScreen(runtime: Runtime) {
             if (error == null) runtime.finishWelcome()
         }
     }
+    fun offlineSetup() {
+        scope.launch {
+            themes.applyOfflineDefaults()
+            runtime.finishWelcome()
+        }
+    }
     val pickedFocus = remember { FocusRequester() }
+    val online = rememberOnline()
     Column(Modifier.fillMaxSize().safeDrawingPadding().holdsKeys(start = pickedFocus), horizontalAlignment = Alignment.CenterHorizontally) {
         Box(
             Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()),
@@ -106,10 +118,16 @@ internal fun SetupScreen(runtime: Runtime) {
         if (!started) {
             Column(Modifier.widthIn(max = 560.dp).fillMaxWidth().padding(start = Gutter, end = Gutter, top = 12.dp, bottom = 16.dp)) {
                 Appear(3) {
-                    StartButton {
-                        started = true
-                        fetchTheme()
-                    }
+                    SetupActions(
+                        online = online,
+                        onOffline = ::offlineSetup,
+                        onOnline = {
+                            if (online) {
+                                started = true
+                                fetchTheme()
+                            }
+                        },
+                    )
                 }
             }
         }
@@ -151,7 +169,15 @@ private fun Welcome(
         themes.prefetch(themes.picked)
     }
     Appear(1) {
-        ThemeStrip(themes, pickOnFocus = true, pickedFocus = pickedFocus)
+        Column {
+            ThemeStrip(themes, pickOnFocus = true, pickedFocus = pickedFocus)
+            val offline = themes.picked == ThemeStore.DEFAULT_THEME
+            Spacer(Modifier.height(10.dp))
+            BasicText(
+                stringResource(if (offline) R.string.linux_welcome_theme_offline_note else R.string.linux_welcome_theme_offline_warning),
+                style = Mono.copy(color = if (offline) Subtle else (Palette.named("yellow") ?: Palette.accent), fontSize = TextSize.Small, lineHeight = 16.sp),
+            )
+        }
     }
 }
 
@@ -174,16 +200,78 @@ internal fun AgentPicker(
 }
 
 @Composable
-private fun StartButton(
-    onStart: () -> Unit,
+private fun rememberOnline(): Boolean {
+    val context = LocalContext.current
+    val manager = remember { context.getSystemService(ConnectivityManager::class.java) }
+    val isOnline = {
+        manager?.getNetworkCapabilities(manager.activeNetwork)?.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) == true
+    }
+    var online by remember { mutableStateOf(isOnline()) }
+    DisposableEffect(manager) {
+        if (manager == null) return@DisposableEffect onDispose {}
+        val callback =
+            object : ConnectivityManager.NetworkCallback() {
+                override fun onAvailable(network: Network) {
+                    online = isOnline()
+                }
+
+                override fun onLost(network: Network) {
+                    online = isOnline()
+                }
+
+                override fun onCapabilitiesChanged(
+                    network: Network,
+                    caps: NetworkCapabilities,
+                ) {
+                    online = caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+                }
+            }
+        runCatching { manager.registerDefaultNetworkCallback(callback) }
+        onDispose { runCatching { manager.unregisterNetworkCallback(callback) } }
+    }
+    return online
+}
+
+@Composable
+private fun SetupActions(
+    online: Boolean,
+    onOffline: () -> Unit,
+    onOnline: () -> Unit,
 ) {
     Column {
-        PrimaryButton(stringResource(R.string.linux_welcome_start), Modifier.passesKeys(), onStart)
+        PrimaryButton(stringResource(R.string.linux_welcome_offline_setup), Modifier.passesKeys(), onOffline)
         BasicText(
-            stringResource(R.string.linux_welcome_start_hint),
+            stringResource(R.string.linux_welcome_offline_hint),
             Modifier.padding(top = 10.dp).fillMaxWidth(),
             style = Mono.copy(color = Subtle, fontSize = TextSize.Small, lineHeight = 16.sp),
         )
+        Spacer(Modifier.height(16.dp))
+        SecondaryButton(stringResource(R.string.linux_welcome_online_setup), online, Modifier.passesKeys(), onOnline)
+        BasicText(
+            stringResource(R.string.linux_welcome_online_hint),
+            Modifier.padding(top = 10.dp).fillMaxWidth(),
+            style = Mono.copy(color = Subtle, fontSize = TextSize.Small, lineHeight = 16.sp),
+        )
+    }
+}
+
+@Composable
+private fun SecondaryButton(
+    label: String,
+    enabled: Boolean,
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit,
+) {
+    val color = if (enabled) Palette.accent else Palette.muted
+    Box(
+        modifier
+            .fillMaxWidth()
+            .frame(1.5.dp, color, Palette.background, radius = 14.dp)
+            .clickable(enabled = enabled, onClick = onClick)
+            .padding(vertical = 14.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        BasicText(label, style = Mono.copy(color = color, fontSize = TextSize.Item, fontWeight = FontWeight.Bold))
     }
 }
 

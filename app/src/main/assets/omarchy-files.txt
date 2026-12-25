@@ -208,7 +208,6 @@ ref 1b37ae97a9c2f52ed8ad156182f6b6505175d10e 9296ce85bd77913e15ec20176d72e6d57d6
 386744 themes/starship/backgrounds/4-morning-pad.webp
 593 themes/starship/colors.toml
 262990 themes/starship/preview.png
-1234854 themes/tokyo-night/backgrounds/0-liftoff.webp
 557204 themes/tokyo-night/backgrounds/1-winding-road.webp
 625422 themes/tokyo-night/backgrounds/2-quattro.webp
 318002 themes/tokyo-night/backgrounds/3-swirl-buck.webp

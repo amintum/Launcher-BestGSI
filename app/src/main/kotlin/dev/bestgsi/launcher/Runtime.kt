@@ -6,6 +6,8 @@ import android.content.ComponentCallbacks
 import android.content.Context
 import android.content.res.Configuration
 import android.content.Intent
+import android.net.ConnectivityManager
+import android.net.Network
 import android.util.Log
 import android.view.KeyEvent
 import androidx.compose.runtime.getValue
@@ -327,7 +329,10 @@ class Runtime(
             widgets.start()
             themes.load()
             style.start()
-            if (launcherReady) scope.launch { themes.ensureRelease() }
+            if (launcherReady) {
+                scope.launch { themes.ensureRelease() }
+                watchNetworkForThemes()
+            }
             when {
                 !bootstrap.wanted -> bootstrap.run()
                 linuxStopped && bootstrap.installedWhileStopped() -> Unit
@@ -342,10 +347,27 @@ class Runtime(
         }
     }
 
+    private var networkWatched = false
+
+    private fun watchNetworkForThemes() {
+        if (networkWatched) return
+        networkWatched = true
+        runCatching {
+            context.getSystemService(ConnectivityManager::class.java)?.registerDefaultNetworkCallback(
+                object : ConnectivityManager.NetworkCallback() {
+                    override fun onAvailable(network: Network) {
+                        if (!themes.hasCurrentRelease()) scope.launch { themes.ensureRelease() }
+                    }
+                },
+            )
+        }.onFailure { Log.w(TAG, "can't watch the network for themes", it) }
+    }
+
     fun finishWelcome() {
         prefs.edit { putBoolean(SETUP_DONE, true) }
         launcherReady = true
         scope.launch { themes.ensureRelease() }
+        watchNetworkForThemes()
     }
 
     fun installLinux(agents: List<Agent>) = runLinux { bootstrap.install(agents) }
