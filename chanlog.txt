@@ -1,0 +1,1 @@
+2026-12-15 | edit | /home/jre/Launcher-BestGSI/omalauncher | settings.gradle.kts | renamed rootProject.name from "Omalauncher" to "Launcher-BestGSI"
