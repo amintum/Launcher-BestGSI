@@ -40,7 +40,8 @@ fi
 
 old_dirs="$(find app/src owl/src -type d -path '*/dev/omalauncher' -print)"
 old_refs="$(git grep -n -E 'dev\.omalauncher|dev/omalauncher|dev_omalauncher|Java_dev_omalauncher_' -- \
-    ':!chanlog.txt' ':!README.md' ':!app/src/main/kotlin/dev/bestgsi/launcher/ui/store/ShareWidgetScreen.kt' || true)"
+    app/src owl/src app/build.gradle.kts settings.gradle.kts fastlane/Appfile app/play-permissions.txt \
+    ':!app/src/main/kotlin/dev/bestgsi/launcher/ui/store/ShareWidgetScreen.kt' || true)"
 if [ -n "$old_dirs" ] || [ -n "$old_refs" ]; then
     echo "Upstream merge left old package references; migrate them to dev.bestgsi.launcher before building." >&2
     if [ -n "$old_dirs" ]; then printf '%s\n' "$old_dirs" >&2; fi
