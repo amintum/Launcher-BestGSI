@@ -11,8 +11,6 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-    <!-- Speech input for the agent prompt bar; only recognized text reaches Linux. -->
-    <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <!-- Widgets' android.location, after a tap on location("request"): approximate only, and only while on screen. -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <!-- Widgets' android.calendar, only after a tap on calendar("request"). -->
@@ -58,21 +56,7 @@
         </intent>
         <intent>
             <action android:name="com.android.systemui.action.LAUNCH_SYSTEM_MEDIA_OUTPUT_DIALOG" />
-        </intent>
-        <!-- Lets SpeechRecognizer find the phone's recognition service. -->
-        <intent>
-            <action android:name="android.speech.RecognitionService" />
-        </intent>
-        <!-- A speech app's own "speak now" screen, for one without a recognition service (FUTO Voice Input). -->
-        <intent>
-            <action android:name="android.speech.action.RECOGNIZE_SPEECH" />
-        </intent>
-        <!-- Lets TextToSpeech bind the phone's engine (the voice screen's replies). Google's was only visible as a
-             recognizer above; another default engine (Samsung's, eSpeak) wasn't, and Android fell back or said nothing. -->
-        <intent>
-            <action android:name="android.intent.action.TTS_SERVICE" />
-        </intent>
-    </queries>
+        </intent>    </queries>
 
     <application
         android:name=".App"
@@ -109,14 +93,6 @@
             </intent-filter>
         </activity>
 
-        <!-- Opens a speech app's "speak now" screen for Speech and hands the words back; shows nothing itself. -->
-        <activity
-            android:name=".SpeakNowActivity"
-            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|density|uiMode"
-            android:excludeFromRecents="true"
-            android:exported="false"
-            android:taskAffinity=""
-            android:theme="@style/Theme.LauncherBestGSI.Dialog" />
         <!-- Android's file picker for `omalauncher pick` (PhoneBridge); shows nothing itself. -->
         <activity
             android:name=".PickActivity"
@@ -364,17 +340,6 @@
             android:taskAffinity="${applicationId}.files"
             android:theme="@style/Theme.LauncherBestGSI.Window"
             android:windowSoftInputMode="adjustResize" />
-
-        <activity
-            android:name=".VoiceActivity"
-            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|density|uiMode"
-            android:exported="false"
-            android:icon="@drawable/voice"
-            android:label="@string/activity_voice"
-            android:launchMode="singleTask"
-            android:resizeableActivity="true"
-            android:taskAffinity="${applicationId}.voice"
-            android:theme="@style/Theme.LauncherBestGSI.Window" />
 
         <activity
             android:name=".SettingsActivity"

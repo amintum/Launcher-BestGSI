@@ -50,7 +50,6 @@ import dev.bestgsi.launcher.widgets.lang.TRUE
 import dev.bestgsi.launcher.widgets.lang.FALSE
 import dev.bestgsi.launcher.widgets.lang.Program
 import dev.bestgsi.launcher.widgets.lang.ASKS
-import dev.bestgsi.launcher.widgets.lang.SPEECH_ANYWHERE
 import dev.bestgsi.launcher.widgets.lang.Sprite
 import dev.bestgsi.launcher.widgets.lang.Str
 import dev.bestgsi.launcher.widgets.lang.text
@@ -140,15 +139,6 @@ interface Services {
     fun android(name: String): Value
 
     fun androidUpdates(name: String): Flow<Value>? = null
-
-    fun speechUpdates(owner: Any): Flow<Value>? = null
-
-    fun speech(
-        owner: Any,
-        word: String,
-    ) {}
-
-    fun heard(owner: Any): String? = null
 
     fun androidImage(src: String): Bitmap? = null
 
@@ -590,13 +580,11 @@ class WidgetInstance(
         if (name == "sms" && key == "send" && inTrigger) return report("sms(\"send\", …) works in onTap, not in a trigger")
         if (name == "calls" && key == "call" && inTrigger) return report("calls(\"call\", …) works in onTap, not in a trigger")
         if (name == "calls" && (key == "delete" || key == "undo") && inTrigger) return report("calls(\"$key\"${if (key == "delete") ", …" else ""}) works in a handler of a touch, not in a trigger")
-        if ((name == "pressKey" || name == "typeText" || name == "latch") && inTrigger && !byDictation) {
-            return report("$name(...) works in handlers like onPress, or in on said.final for what android.speech heard, not in another trigger")
+        if ((name == "pressKey" || name == "typeText" || name == "latch") && inTrigger) {
+            return report("$name(...) works in handlers like onPress, not in another trigger")
         }
         if (name == "pickImages" && inTrigger) return report("pickImages() works in onTap, not in a trigger")
         if (name in ASKS && key == "request" && inTrigger) return report("$name(\"request\") works in onTap, not in a trigger")
-        if (name == "speech" && inTrigger && key !in SPEECH_ANYWHERE) return report("speech(\"$key\") works in onTap, not in a trigger")
-        if (name == "speech") return key?.let { services.speech(this, it) } ?: Unit
         if (name == "pressKey" && key != null && KeyNames.combo(key) == null) return report("pressKey(\"$key\") names no key; ${KeyNames.help}")
         if (name == "latch" && key != null && key !in KeyNames.latches) return report("latch(\"$key\"): latch takes ${KeyNames.latches.joinToString()}")
         val how = args.getOrNull(1).textOrNull()
@@ -803,7 +791,6 @@ class WidgetInstance(
                         }
                         val pushed =
                             when {
-                                g.kind == "android.speech" -> services.speechUpdates(this@WidgetInstance)
                                 g.kind == "android.motion" && program.kind == OwlKind.Wallpaper -> services.androidUpdates("motion")?.let(::unlessStill)
                                 g.kind == "android.media" && program.kind == OwlKind.Wallpaper -> services.androidUpdates("media")?.map(::onlyWhetherPlaying)?.distinctUntilChanged()
                                 g.kind.startsWith("android.") -> services.androidUpdates(g.kind.removePrefix("android."))
@@ -1074,12 +1061,10 @@ class WidgetInstance(
             RunLimit.Verdict.HELD -> return
         }
         inTrigger = true
-        byDictation = t.dictation && (values.firstOrNull() as? Str)?.v?.let { it == services.heard(this) } == true
         try {
             t.action.run(root, values)
         } finally {
             inTrigger = false
-            byDictation = false
         }
     }
 
@@ -1099,8 +1084,6 @@ class WidgetInstance(
     }
 
     private var inTrigger = false
-
-    private var byDictation = false
 
     private var sounds = 0
 

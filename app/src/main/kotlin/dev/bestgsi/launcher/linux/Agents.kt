@@ -297,15 +297,11 @@ class AgentStore(
      */
     val lock = Mutex()
 
-    var release: (Agent) -> Boolean = { false }
-
     /**
      * mise keeps a version that a running program started from, so an agent still open in a window or terminal
-     * stays installed, out of mise's config; the row then says to close it, instead of looking untouched. What
-     * the launcher runs itself (Voice) is stopped first.
+     * stays installed, out of mise's config; the row then says to close it, instead of looking untouched.
      */
     suspend fun remove(agent: Agent): Boolean {
-        if (release(agent)) delay(1500)
         val ok =
             try {
                 run(agent, R.string.linux_job_removing) { agent.own?.remove ?: "mise unuse -g ${shellQuote(agent.pkg)} && $MISE_PRUNE" }

@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="home_edit">編輯</string>
-    <string name="home_edit_by_voice">語音編輯</string>
     <string name="home_share">分享</string>
     <string name="home_remove">移除</string>
 

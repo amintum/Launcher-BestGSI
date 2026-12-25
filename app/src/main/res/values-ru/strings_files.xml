@@ -88,11 +88,4 @@
     <string name="prompt_agent">агент</string>
     <string name="prompt_manage_agents">"  управление агентами…"</string>
 
-    <string name="prompt_speech_no_recognizer">на этом телефоне нет распознавания речи</string>
-    <string name="prompt_speech_refused">распознавание речи на этом телефоне закрыто для других приложений</string>
-    <string name="prompt_speech_failed">ошибка распознавания речи (%1$d)</string>
-    <string name="prompt_speech_language">распознавание речи недоступно для этого языка</string>
-    <string name="prompt_speech_not_downloaded">распознавание речи для этого языка не скачано на телефон</string>
-    <string name="prompt_speech_mic_permission">нужно разрешение на доступ к микрофону</string>
-    <string name="prompt_speech_network">для распознавания речи нужен интернет</string>
 </resources>

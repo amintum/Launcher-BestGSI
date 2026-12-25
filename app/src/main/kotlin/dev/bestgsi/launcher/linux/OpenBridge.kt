@@ -22,7 +22,6 @@ class OpenBridge(
     private val context: Context,
     private val proot: Proot,
     private val onOpenFiles: (String) -> Unit,
-    private val onOpenVoice: () -> Unit,
     private val onOpenTerminal: () -> Unit,
     private val onEdit: (String, String) -> Unit,
 ) {
@@ -52,7 +51,6 @@ class OpenBridge(
     private fun open(target: String) {
         val url = target.trim()
         if (url.startsWith(FILES_PREFIX)) return onOpenFiles(url.removePrefix(FILES_PREFIX))
-        if (url == VOICE_PREFIX) return onOpenVoice()
         if (url == TERMINAL_PREFIX) return onOpenTerminal()
         // Written by the omarchy-edit shim: its reply FIFO (no spaces, made by mktemp) and the file.
         if (url.startsWith(EDIT_PREFIX)) {
@@ -95,13 +93,6 @@ class OpenBridge(
                 timeout 2 sh -c 'printf "%s\n" "${'$'}1" > $guestFifo' sh "$FILES_PREFIX${'$'}dir"
                 """.trimIndent() + "\n"
             },
-            Managed.text(File(bin, VOICE_COMMAND), Policy.Owned, executable = true) {
-                """
-                #!/bin/sh
-                # omalauncher: opens the launcher's voice screen, a spoken conversation with an agent (see OpenBridge.kt)
-                timeout 2 sh -c 'printf "%s\n" "${'$'}1" > $guestFifo' sh "$VOICE_PREFIX"
-                """.trimIndent() + "\n"
-            },
             Managed.text(File(bin, OMATERMINAL_COMMAND), Policy.Owned, executable = true) {
                 """
                 #!/bin/sh
@@ -137,7 +128,6 @@ class OpenBridge(
     private companion object {
         const val FILES_PREFIX = "omarchy-files:"
         const val EDIT_PREFIX = "omarchy-edit:"
-        const val VOICE_PREFIX = "omarchy-voice:"
         const val TERMINAL_PREFIX = "omaterminal:"
     }
 }

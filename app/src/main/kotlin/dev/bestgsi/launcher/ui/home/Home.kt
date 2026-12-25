@@ -99,7 +99,6 @@ import dev.bestgsi.launcher.ui.BracketAction
 import dev.bestgsi.launcher.ui.EdgeGap
 import dev.bestgsi.launcher.ui.ExtraKeys
 import dev.bestgsi.launcher.ui.ExtraKeysHeight
-import dev.bestgsi.launcher.ui.HomeGap
 import dev.bestgsi.launcher.ui.KeyboardSink
 import dev.bestgsi.launcher.ui.LauncherStyle
 import dev.bestgsi.launcher.ui.MenuItems
@@ -291,11 +290,6 @@ fun HomeScreen(
         state.withAgent(runtime, "Edit ${spec.name}") { editWidgetCommand(it, spec) }
     }
 
-    fun editByVoice(spec: WidgetSpec) {
-        state.editing = null
-        runtime.editByVoice(spec)
-    }
-
     val density = LocalDensity.current
     val ime = WindowInsets.ime
     @OptIn(ExperimentalLayoutApi::class)
@@ -318,7 +312,6 @@ fun HomeScreen(
     val focusManager = LocalFocusManager.current
     val turned = homeTurned()
     val sideRoom = sideWidth(runtime)
-    val barRoom = with(density) { state.barHeight.takeIf { it > 0 }?.toDp() ?: (PromptBarHeight + HomeGap + EdgeGap) }
     LaunchedEffect(extraKeys) { if (!extraKeys) terminals.extraKeys = null }
     Box(
         modifier
@@ -373,7 +366,7 @@ fun HomeScreen(
                     left = bars.getLeft(density, direction) + if (side == HomeSide.Left) sideRoom.roundToPx() else 0,
                     top = bars.getTop(density),
                     right = bars.getRight(density, direction) + if (side == HomeSide.Right) sideRoom.roundToPx() else 0,
-                    bottom = bars.getBottom(density) + if (side != null) 0 else barRoom.roundToPx(),
+                    bottom = bars.getBottom(density),
                 )
             }
         val doubleTapChoice = runtime.gestures.doubleTap

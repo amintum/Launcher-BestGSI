@@ -86,11 +86,4 @@
     <string name="prompt_agent">agente</string>
     <string name="prompt_manage_agents">"  gestisci agenti…"</string>
 
-    <string name="prompt_speech_no_recognizer">nessun riconoscimento vocale su questo telefono</string>
-    <string name="prompt_speech_refused">il riconoscimento vocale del telefono non si lascia usare da altre app</string>
-    <string name="prompt_speech_failed">riconoscimento vocale non riuscito (%1$d)</string>
-    <string name="prompt_speech_language">il riconoscimento vocale non è disponibile in questa lingua</string>
-    <string name="prompt_speech_not_downloaded">il riconoscimento vocale per questa lingua non è scaricato su questo telefono</string>
-    <string name="prompt_speech_mic_permission">serve l’autorizzazione al microfono</string>
-    <string name="prompt_speech_network">il riconoscimento vocale ha bisogno di una connessione di rete</string>
 </resources>

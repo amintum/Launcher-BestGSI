@@ -42,7 +42,6 @@ import dev.bestgsi.launcher.ui.applySystemBars
 import dev.bestgsi.launcher.ui.showStatusBar
 import dev.bestgsi.launcher.ui.home.LauncherRoot
 import dev.bestgsi.launcher.ui.home.LauncherState
-import dev.bestgsi.launcher.ui.home.PromptRequest
 import dev.bestgsi.launcher.widgets.market.Share
 import dev.bestgsi.launcher.storage.LauncherData
 import dev.bestgsi.launcher.system.AppLanguage
@@ -224,7 +223,6 @@ class MainActivity : ComponentActivity() {
                 } else {
                     state.openPull(runtime.panelOf(runtime.gestures.swipeDown) ?: return false)
                 }
-            KeyEvent.KEYCODE_A -> state.promptRequest = PromptRequest.Type
             in KeyEvent.KEYCODE_1..KeyEvent.KEYCODE_9 -> state.requestedPage = keyCode - KeyEvent.KEYCODE_0
             else -> return false
         }

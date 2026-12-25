@@ -296,11 +296,6 @@ class Trigger(
     val action: Action,
     val pos: Int,
     val first: Boolean = false,
-    /**
-     * `on said.final` for a `source said = android.speech`: runs as a dictation ends, with what was heard, and may
-     * type it with typeText and pressKey, which other triggers can't (see WidgetInstance).
-     */
-    val dictation: Boolean = false,
     val each: Int? = null,
 )
 

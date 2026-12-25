@@ -7,31 +7,20 @@ import android.hardware.display.DisplayManager
 import android.os.Handler
 import android.os.Looper
 import android.view.Surface
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.focus.FocusProperties
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
@@ -44,17 +33,9 @@ import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.res.stringResource
-import dev.bestgsi.launcher.system.AppLanguage
-import dev.bestgsi.launcher.R
 import dev.bestgsi.launcher.Runtime
 import dev.bestgsi.launcher.ui.EdgeGap
-import dev.bestgsi.launcher.ui.HomeGap
 import dev.bestgsi.launcher.ui.LauncherStyle
-import dev.bestgsi.launcher.ui.Mono
-import dev.bestgsi.launcher.ui.Palette
-import dev.bestgsi.launcher.ui.TextSize
-import dev.bestgsi.launcher.ui.tile
 
 enum class HomeSide { Left, Right }
 
@@ -204,11 +185,9 @@ private val TWO_PAGES_MIN_WIDTH = 320.dp
 
 @Composable
 internal fun sideWidth(runtime: Runtime): Dp {
+    if (!LauncherStyle.recentApps) return 0.dp
     val strip = stripRoom(runtime, vertical = true)
-    return with(LocalDensity.current) {
-        val gap = HomeGap.roundToPx()
-        ((if (LauncherStyle.recentApps) strip.roundToPx() + gap else 0) + PromptBarHeight.roundToPx() + EdgeGap.roundToPx()).toDp()
-    }
+    return with(LocalDensity.current) { (strip.roundToPx() + EdgeGap.roundToPx()).toDp() }
 }
 
 @Composable
@@ -223,84 +202,21 @@ internal fun SideRail(
         modifier.fillMaxHeight().padding(vertical = EdgeGap),
         horizontalArrangement = if (side == HomeSide.Left) Arrangement.Start else Arrangement.End,
     ) {
-        val alone = !(LauncherStyle.recentApps && recentApps(runtime, 1).isNotEmpty())
         val strip = @Composable {
-            if (LauncherStyle.recentApps) {
-                RecentStrip(
-                    runtime,
-                    if (alone) Modifier else Modifier.focusRequester(state.stripEntry).focusGroup(),
-                    vertical = true,
-                    home = state.homeEntry,
-                    side = side,
-                )
-            }
+            RecentStrip(
+                runtime,
+                Modifier.focusRequester(state.stripEntry).focusGroup(),
+                vertical = true,
+                home = state.homeEntry,
+                side = side,
+            )
         }
         if (side == HomeSide.Left) {
             Spacer(Modifier.width(EdgeGap))
-            PromptRail(runtime, state, side, alone)
-            Spacer(Modifier.width(HomeGap))
             strip()
         } else {
             strip()
-            Spacer(Modifier.width(HomeGap))
-            PromptRail(runtime, state, side, alone)
             Spacer(Modifier.width(EdgeGap))
         }
-    }
-}
-
-@Composable
-private fun PromptRail(
-    runtime: Runtime,
-    state: LauncherState,
-    side: HomeSide,
-    alone: Boolean,
-) {
-    val linux = linuxPhase(runtime) == LinuxPhase.Installed
-    val agent = runtime.agents.default
-    val opensVoice = rememberOpensVoice(runtime, agent, linux)
-    val hints =
-        listOfNotNull(
-            agent?.takeIf { linux }?.let { stringResource(R.string.home_prompt_hint_agent, it.bin) },
-            stringResource(R.string.home_prompt_hint),
-            stringResource(R.string.home_prompt_hint_short),
-        )
-    val style = Mono.copy(fontSize = TextSize.Item, color = Palette.muted)
-    Column(
-        Modifier
-            .then(if (alone) Modifier.focusRequester(state.stripEntry) else Modifier)
-            .width(PromptBarHeight)
-            .fillMaxHeight()
-            .tile()
-            .focusProperties { if (alone) toHome(side, state.homeEntry) }
-            .clickable { state.open() },
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        BoxWithConstraints(Modifier.weight(1f).fillMaxWidth().padding(top = 10.dp), contentAlignment = Alignment.TopCenter) {
-            val line = with(LocalDensity.current) { style.fontSize.toDp() } * 1.3f
-            val room = (maxHeight / line).toInt() - 2
-            // One letter per line pulls Arabic script apart into letters that no longer join, so there the rail has no hint.
-            val hint = if (AppLanguage.rightToLeft) "" else hints.firstOrNull { it.length <= room }.orEmpty()
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Box(Modifier.height(line), contentAlignment = Alignment.Center) {
-                    BasicText("❯", Modifier.rotate(90f), style = style.copy(color = Palette.accent))
-                }
-                for (c in hint) {
-                    Box(Modifier.height(if (c == ' ') line / 2 else line), contentAlignment = Alignment.Center) {
-                        if (c != ' ') BasicText(c.toString(), style = style)
-                    }
-                }
-                Box(Modifier.padding(top = 2.dp).size(10.dp, line * 0.8f).background(Palette.accent))
-            }
-        }
-        Box(
-            Modifier
-                .size(PromptBarHeight)
-                .clickable {
-                    state.promptRequest = PromptRequest.Listen
-                    state.open()
-                },
-            contentAlignment = Alignment.Center,
-        ) { if (opensVoice) VoiceIcon(Palette.foreground) else MicIcon(Palette.foreground) }
     }
 }

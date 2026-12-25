@@ -31,7 +31,6 @@ import dev.bestgsi.launcher.linux.EDIT_COMMAND
 import dev.bestgsi.launcher.linux.FILES_COMMAND
 import dev.bestgsi.launcher.linux.OMATERMINAL_COMMAND
 import dev.bestgsi.launcher.linux.TERMINAL_COMMAND
-import dev.bestgsi.launcher.linux.VOICE_COMMAND
 import dev.bestgsi.launcher.linux.Gpu
 import dev.bestgsi.launcher.linux.LinuxApp
 import dev.bestgsi.launcher.linux.LinuxDns
@@ -60,8 +59,6 @@ import dev.bestgsi.launcher.theme.wallpaperProblems
 import dev.bestgsi.launcher.ui.home.Gestures
 import dev.bestgsi.launcher.ui.KeyboardBridge
 import dev.bestgsi.launcher.ui.settings.SettingsPage
-import dev.bestgsi.launcher.voice.Speaker
-import dev.bestgsi.launcher.voice.VoiceSession
 import dev.bestgsi.launcher.ui.home.TerminalTiles
 import dev.bestgsi.launcher.ui.terminal.TerminalWindows
 import dev.bestgsi.launcher.terminal.TerminalLibrary
@@ -84,7 +81,6 @@ import dev.bestgsi.launcher.widgets.WidgetEngine
 import dev.bestgsi.launcher.widgets.WidgetSpec
 import dev.bestgsi.launcher.widgets.app
 import dev.bestgsi.launcher.widgets.lang.Program
-import dev.bestgsi.launcher.widgets.runtime.Dictation
 import dev.bestgsi.launcher.widgets.runtime.PhoneLocation
 import dev.bestgsi.launcher.widgets.runtime.PhoneCalendar
 import dev.bestgsi.launcher.widgets.runtime.NotificationDots
@@ -135,7 +131,6 @@ class Runtime(
             context,
             proot,
             onOpenFiles = ::openFiles,
-            onOpenVoice = ::openVoice,
             onOpenTerminal = { scope.launch { openOmaterminal() } },
             onEdit = ::edit,
         )
@@ -144,8 +139,6 @@ class Runtime(
     val widgets = WidgetEngine(context, proot, this)
 
     internal val shaderGuard by lazy { ShaderGuard.of(context) }
-
-    val dictation = Dictation(context)
 
     val location = PhoneLocation(context)
 
@@ -161,14 +154,6 @@ class Runtime(
 
     val deviceSync: DeviceSync by lazy { DeviceSync(context, proot, { computerLink.phoneId }, { computerLink.paused }, scope) }
 
-    val speaker = Speaker(context)
-
-    private val voiceSession = lazy { VoiceSession(context, proot, agents, speaker) }
-    val voice by voiceSession
-
-    init {
-        agents.release = { agent -> voiceSession.isInitialized() && voice.release(agent.bin) }
-    }
     val updates = SystemUpdates(proot, pacman, agents)
 
     val announcements = dev.bestgsi.launcher.net.Announcements(context)
@@ -741,7 +726,6 @@ class Runtime(
     fun launch(app: LinuxApp) {
         if (app.exec == FILES_COMMAND) return openFiles()
         if (app.exec == EDIT_COMMAND) return edit()
-        if (app.exec == VOICE_COMMAND) return openVoice()
         if (app.exec == OMATERMINAL_COMMAND) return openOmaterminal()
         if (app.terminal) return terminal(app.exec, app.name)
         if (app.exec == TERMINAL_COMMAND && builtInTerminal) return terminal(null, app.name)
@@ -789,14 +773,6 @@ class Runtime(
 
     fun openOwlApp(name: String) {
         if (widgets.isApp(name)) InstantActivity.startInstantly(context, OwlAppActivity.intent(context, name))
-    }
-
-    fun openVoice() {
-        InstantActivity.startInstantly(context, Intent(context, VoiceActivity::class.java))
-    }
-
-    fun editByVoice(spec: WidgetSpec) {
-        InstantActivity.startInstantly(context, VoiceActivity.edit(context, spec.file.name))
     }
 
     fun openFiles(path: String? = null) {

@@ -3,10 +3,8 @@ package dev.bestgsi.launcher.ui.home
 import dev.bestgsi.launcher.linux.AppRemoval
 import dev.bestgsi.launcher.linux.LinuxApp
 import dev.bestgsi.launcher.widgets.WidgetSpec
-import dev.bestgsi.launcher.widgets.editByVoicePrompt
 import dev.bestgsi.launcher.widgets.lang.OwlKind
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
 
@@ -16,7 +14,6 @@ class AppActionsTest {
 
     private fun handlers(
         edited: MutableList<String>,
-        voiced: MutableList<String>,
         pinned: MutableList<String> = mutableListOf(),
         uninstalled: MutableList<String> = mutableListOf(),
     ) = AppHandlers(
@@ -28,22 +25,17 @@ class AppActionsTest {
         remove = {},
         shortcuts = { error("no shortcuts") },
         edit = { edited += it.name },
-        voice = { voiced += it.name },
         share = {},
         removeOwl = {},
     )
 
-    @Test fun voiceBesideEditOnlyWhenVoiceCanTalk() {
-        assertEquals(listOf("pin", "edit", "voice", "share", "remove"), hit.actionWords(voice = true))
-        assertEquals(listOf("pin", "edit", "share", "remove"), hit.actionWords(voice = false))
+    @Test fun owlActionsDoNotOfferVoice() {
+        assertEquals(listOf("pin", "edit", "share", "remove"), hit.actionWords())
     }
 
-    @Test fun voiceOpensVoiceOnTheFile() {
+    @Test fun editOpensTheFile() {
         val edited = mutableListOf<String>()
-        val voiced = mutableListOf<String>()
-        hit.act("voice", handlers(edited, voiced))
-        hit.act("edit", handlers(edited, voiced))
-        assertEquals(listOf("notes"), voiced)
+        hit.act("edit", handlers(edited))
         assertEquals(listOf("notes"), edited)
     }
 
@@ -51,30 +43,24 @@ class AppActionsTest {
         val store = AppHit.Store("app store")
         val pinned = mutableListOf<String>()
         assertEquals(listOf("pin"), store.actionWords())
-        for (word in listOf("pin", "remove", "edit")) store.act(word, handlers(mutableListOf(), mutableListOf(), pinned))
+        for (word in listOf("pin", "remove", "edit")) store.act(word, handlers(mutableListOf(), pinned))
         assertEquals(listOf("launcher:store"), pinned)
     }
 
     @Test fun aLinuxAppIsUninstalledOnlyWhenSomethingCanBeRemoved() {
         val app = LinuxApp("btop", "btop", true, "btop", null)
         val uninstalled = mutableListOf<String>()
-        val handlers = handlers(mutableListOf(), mutableListOf(), uninstalled = uninstalled)
+        val handlers = handlers(mutableListOf(), uninstalled = uninstalled)
         assertEquals(listOf("pin"), AppHit.Linux(app).actionWords())
         AppHit.Linux(app).act("uninstall", handlers)
         assertEquals(emptyList<String>(), uninstalled)
         val packaged = AppHit.Linux(app, AppRemoval.Package("btop"))
         assertEquals(listOf("pin", "uninstall"), packaged.actionWords())
         packaged.act("uninstall", handlers)
+        assertEquals(listOf("btop"), uninstalled)
         val entry = AppHit.Linux(app, AppRemoval.Entry(File("btop.desktop")))
         assertEquals(listOf("pin", "remove"), entry.actionWords())
         entry.act("remove", handlers)
         assertEquals(listOf("btop", "btop"), uninstalled)
-    }
-
-    @Test fun voicePromptNamesTheWholePath() {
-        val prompt = editByVoicePrompt(spec)
-        assertTrue(prompt, prompt.contains("app \"notes\" in /root/.config/omalauncher/widgets/notes.owl"))
-        assertTrue(prompt, prompt.contains("owl-check /root/.config/omalauncher/widgets/notes.owl"))
-        assertTrue(prompt, prompt.endsWith("What I want changed:"))
     }
 }

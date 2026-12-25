@@ -4,7 +4,6 @@
     <!-- A selected tile's edit bar, and the drawer's long-press menu. -->
     <string name="home_edit">ویرایش</string>
     <!-- Beside edit on a selected tile and in the drawer's long-press menu: Voice, to say what to change. -->
-    <string name="home_edit_by_voice">ویرایش با صدا</string>
     <string name="home_share">هم‌رسانی</string>
     <string name="home_remove">برداشتن</string>
 

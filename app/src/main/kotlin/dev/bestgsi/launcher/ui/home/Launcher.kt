@@ -181,10 +181,6 @@ private fun DesktopScreen(
                     if (!runtime.builtInTerminal) state.closeNow()
                     state.withAgent(runtime, "Edit ${spec.name}") { editWidgetCommand(it, spec) }
                 },
-                voice = { spec ->
-                    state.closeNow()
-                    runtime.editByVoice(spec)
-                },
                 share = { spec ->
                     state.closeNow()
                     state.sharing = spec
@@ -249,7 +245,6 @@ private fun DesktopScreen(
                     compositingStrategy = CompositingStrategy.ModulateAlpha
                     translationY = (1f - progress) * size.height * 0.6f
                 }
-            val release = remember(state) { { state.promptRequest = PromptRequest.Release } }
             // Composing and measuring the drawer's list on each opening held a Galaxy Tab A8's first frame for 120-220 ms.
             var drawerKept by remember(drawer) { mutableStateOf(false) }
             LaunchedEffect(drawer, panelShown) {
@@ -262,7 +257,7 @@ private fun DesktopScreen(
             if ((panelShown || drawerKept) && drawer != null) {
                 val keys = if (panelShown) Modifier.holdsKeys(enters = false, traps = false) else Modifier
                 val hidden = remember(state) { { state.drawer.value <= 0.01f } }
-                CompositionLocalProvider(LocalMenuOpened provides release) {
+                CompositionLocalProvider(LocalMenuOpened provides {}) {
                     UpPanel(runtime, state, drawer, hidden, Modifier.placedWhile { panelShown }.then(slide).then(keys))
                 }
             }
@@ -283,7 +278,6 @@ private fun DesktopScreen(
                             home = state.homeEntry,
                         )
                     }
-                    PromptBar(runtime, state, modifier = Modifier.homeSwipe(runtime, state, enabled = !locked).lockedTaps(locked))
                 }
             }
         }

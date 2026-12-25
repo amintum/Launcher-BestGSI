@@ -70,8 +70,6 @@ class LauncherState {
 
     var query by mutableStateOf("")
 
-    var promptRequest by mutableStateOf<PromptRequest?>(null)
-
     var requestedPage by mutableStateOf<Int?>(null)
 
     var onHomeAgain: () -> Unit = {}

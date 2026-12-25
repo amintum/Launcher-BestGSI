@@ -80,14 +80,6 @@ private fun OwlKind.noun() =
         OwlKind.Wallpaper -> "animated wallpaper"
     }
 
-fun editByVoicePrompt(spec: WidgetSpec): String {
-    val dir = "${Proot.GUEST_HOME}/${WidgetEngine.GUEST_DIR}"
-    val file = "$dir/${spec.file.name}"
-    return "I want to change the ${spec.kind.noun()} \"${spec.name}\" in $file. Read $dir/README.md for the widget language " +
-        "and the file, and run owl-check $file to see it and its problems. $DEPENDENCIES $CHECK Saved changes show up on " +
-        "my phone within seconds. What I want changed:"
-}
-
 fun publishWidgetCommand(
     agentBin: String,
     spec: WidgetSpec,

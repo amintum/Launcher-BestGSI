@@ -82,11 +82,4 @@
     <string name="prompt_agent">AI 代理</string>
     <string name="prompt_manage_agents">"  管理 AI 代理…"</string>
 
-    <string name="prompt_speech_no_recognizer">這部手機上沒有語音辨識器</string>
-    <string name="prompt_speech_refused">手機的語音辨識器不允許其他應用程式使用</string>
-    <string name="prompt_speech_failed">語音辨識失敗（%1$d）</string>
-    <string name="prompt_speech_language">這種語言無法使用語音輸入</string>
-    <string name="prompt_speech_not_downloaded">這部手機還沒有下載這種語言的語音輸入</string>
-    <string name="prompt_speech_mic_permission">需要麥克風權限</string>
-    <string name="prompt_speech_network">語音辨識需要網路連線</string>
 </resources>

@@ -116,12 +116,5 @@
     <string name="prompt_manage_agents">"  zarządzaj agentami…"</string>
 
     <!-- Speech input errors, in the prompt bar and to widgets. -->
-    <string name="prompt_speech_no_recognizer">brak rozpoznawania mowy na tym telefonie</string>
-    <string name="prompt_speech_refused">rozpoznawanie mowy w telefonie nie pozwala na użycie przez inne aplikacje</string>
     <!-- %1$d is the recognizer's error code. -->
-    <string name="prompt_speech_failed">rozpoznawanie mowy nie powiodło się (%1$d)</string>
-    <string name="prompt_speech_language">mowa nie jest dostępna w tym języku</string>
-    <string name="prompt_speech_not_downloaded">mowa dla tego języka nie jest pobrana na ten telefon</string>
-    <string name="prompt_speech_mic_permission">wymagane uprawnienie do mikrofonu</string>
-    <string name="prompt_speech_network">rozpoznawanie mowy wymaga połączenia z siecią</string>
 </resources>

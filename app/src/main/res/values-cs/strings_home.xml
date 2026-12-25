@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="home_edit">upravit</string>
-    <string name="home_edit_by_voice">upravit hlasem</string>
     <string name="home_share">sdílet</string>
     <string name="home_remove">odebrat</string>
     <string name="home_create_with">vytvořit s agentem %1$s</string>
