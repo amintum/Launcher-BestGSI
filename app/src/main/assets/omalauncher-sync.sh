@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 
-# omalauncher-sync: keeps Omalauncher devices the same: widgets (their files and
+# omalauncher-sync: keeps Launcher-BestGSI devices the same: widgets (their files and
 # `persist` values), the theme and the background, both ways.
 #
-# Every device with Omalauncher answers requests over SSH: an Android phone runs
+# Every device with Launcher-BestGSI answers requests over SSH: an Android phone runs
 # sshd in its Linux (ComputerLink.kt in omalauncher) and lets a connected
 # device's key in only for omalauncher-link, which hands each request to the
 # launcher. This script is the other half: it connects to such devices and
-# follows them. It runs on an Omarchy computer (the Omalauncher plugin, as
+# follows them. It runs on an Omarchy computer (the Launcher-BestGSI plugin, as
 # `omarchy-widgets devices`) and in a phone's Linux (the launcher runs it, to
 # follow another phone): the engine is the same, and only "this device" differs,
 # in the adapter below.
@@ -113,7 +113,7 @@ local_name() {
   if [[ $KIND == omalauncher ]]; then echo "${OMALAUNCHER_SYNC_NAME:-phone}"; else hostname; fi
 }
 
-# The current theme, by the name Omalauncher and Omarchy both use (tokyo-night).
+# The current theme, by the name Launcher-BestGSI and Omarchy both use (tokyo-night).
 local_theme() {
   local t=
   [[ -s $THEME_NAME_FILE ]] && t=$(<"$THEME_NAME_FILE")
@@ -146,7 +146,7 @@ local_notify() {
   if [[ $KIND == omalauncher ]]; then
     omalauncher notify -- "$1" "$2" >/dev/null 2>&1 || true
   elif command -v notify-send >/dev/null 2>&1; then
-    notify-send -a Omalauncher "$1" "$2" >/dev/null 2>&1 || true
+    notify-send -a Launcher-BestGSI "$1" "$2" >/dev/null 2>&1 || true
   fi
 }
 
@@ -190,7 +190,7 @@ local_theme_offer() {
       choice=install
     else
       command -v notify-send >/dev/null 2>&1 || exit 0
-      choice=$(notify-send -a Omalauncher -A install=Install -A no="Not now" \
+      choice=$(notify-send -a Launcher-BestGSI -A install=Install -A no="Not now" \
         "$(phone_info name) switched to $t" "This device doesn't have it, and it isn't on omarchy.org's list of themes. Install it from ${src#https://}?" 2>/dev/null) || exit 0
     fi
     [[ $choice == install ]] || exit 0
@@ -394,7 +394,7 @@ phone_find() {
     phone_host=$(phone_info host) phone_port=$(phone_info port)
     return
   fi
-  die "$(phone_info name) isn't on the network: is Omalauncher running, with Linux, on the same network?"
+  die "$(phone_info name) isn't on the network: is Launcher-BestGSI running, with Linux, on the same network?"
 }
 
 # Exits as the device's command did (1 nothing there, 2 refused, 3 not connected
@@ -493,8 +493,8 @@ cmd_connect() {
   elif [[ -z $png ]]; then
     echo "$invite_link"
   fi
-  echo "Scan it with the device's camera; Omalauncher opens. Connect only if it shows: $invite_code"
-  echo "Waiting for the device (Omalauncher, with Linux, on this network)…"
+  echo "Scan it with the device's camera; Launcher-BestGSI opens. Connect only if it shows: $invite_code"
+  echo "Waiting for the device (Launcher-BestGSI, with Linux, on this network)…"
   phone_wait
   echo "Its widgets, theme and background sync from now on; $me lists the connected ones."
 }
@@ -750,7 +750,7 @@ case $sub in
         phone_find
         out=$(phone_ssh "$phone_host" "$phone_port" "omalauncher-$id" hello </dev/null 2>/dev/null) ||
           { echo "$(phone_info name): didn't answer (disconnected there? $me connect)"; exit 0; }
-        echo "$(jq -r .phone <<<"$out") at $phone_host:$phone_port, Omalauncher $(jq -r .version <<<"$out")"
+        echo "$(jq -r .phone <<<"$out") at $phone_host:$phone_port, Launcher-BestGSI $(jq -r .version <<<"$out")"
       )
     done
     ;;

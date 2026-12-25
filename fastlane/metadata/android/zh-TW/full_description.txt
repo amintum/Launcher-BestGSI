@@ -1,4 +1,4 @@
-Omalauncher 是一款適合鍵盤操作的主畫面，把 Omarchy 的外觀帶到 Android 上，還能在手機應用程式旁邊執行完整的 Arch Linux ARM 系統。
+Launcher-BestGSI 是一款適合鍵盤操作的主畫面，把 Omarchy 的外觀帶到 Android 上，還能在手機應用程式旁邊執行完整的 Arch Linux ARM 系統。
 
 主題
 從 22 款 Omarchy 主題中挑選：Tokyo Night、Catppuccin、Gruvbox、Nord、Rose Pine、Kanagawa、Everforest 等。每款主題都會給整個啟動器換上配色，並附有桌布，也可以設為動態桌布。
@@ -11,9 +11,9 @@ Omalauncher 是一款適合鍵盤操作的主畫面，把 Omarchy 的外觀帶�
 • 帶搜尋的應用程式抽屜，收納你所有的 Android 應用程式
 
 ARCH LINUX（可選）
-不裝 Linux 也能用。需要的話，Omalauncher 會下載 Arch Linux ARM，並用 proot 執行，無需 root。
+不裝 Linux 也能用。需要的話，Launcher-BestGSI 會下載 Arch Linux ARM，並用 proot 執行，無需 root。
 • Linux 應用程式在各自的視窗中開啟，在最近使用的應用程式裡各有一張卡片
-• Omalauncher 就是 Wayland 合成器，所以 foot 等圖形介面應用程式都能執行
+• Launcher-BestGSI 就是 Wayland 合成器，所以 foot 等圖形介面應用程式都能執行
 • 搜尋並安裝 Arch Linux ARM 和 AUR 中的套件
 • 在主畫面上執行指令的終端機小工具
 • Files：檔案管理器，管理 Linux 主目錄，也能管理你選擇的手機資料夾：複製、移動、重新命名、刪除、開啟和分享檔案
@@ -32,6 +32,6 @@ ARCH LINUX（可選）
 English、Bahasa Indonesia、Español、Português、Deutsch、简体中文、繁體中文、Русский、日本語、Українська、Français、Türkçe、Italiano、Tiếng Việt、العربية、فارسی、한국어、Čeština、Magyar、Polski 和 ไทย。
 
 隱私
-無需帳號，沒有廣告，沒有追蹤。Omalauncher 只在下載主題、小工具、天氣，以及（如果你選擇安裝）Linux 及其套件時連線。
+無需帳號，沒有廣告，沒有追蹤。Launcher-BestGSI 只在下載主題、小工具、天氣，以及（如果你選擇安裝）Linux 及其套件時連線。
 
-Omalauncher 是獨立專案，與 Omarchy 和 Arch Linux 沒有關聯。
+Launcher-BestGSI 是獨立專案，與 Omarchy 和 Arch Linux 沒有關聯。

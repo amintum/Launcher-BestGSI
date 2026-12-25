@@ -1,4 +1,4 @@
-Omalauncher ist ein Startbildschirm für Tastatur-Fans, der den Look von Omarchy auf Android bringt und ein komplettes Arch Linux ARM neben deinen Apps laufen lassen kann.
+Launcher-BestGSI ist ein Startbildschirm für Tastatur-Fans, der den Look von Omarchy auf Android bringt und ein komplettes Arch Linux ARM neben deinen Apps laufen lassen kann.
 
 THEMES
 Such dir eins von 22 Omarchy-Themes aus: Tokyo Night, Catppuccin, Gruvbox, Nord, Rose Pine, Kanagawa, Everforest und mehr. Jedes Theme färbt den ganzen Launcher ein und bringt eigene Hintergründe mit, die du auch als Live-Hintergrund nutzen kannst.
@@ -11,9 +11,9 @@ STARTBILDSCHIRM, WIDGETS UND FACES
 • Eine App-Übersicht mit Suche für alle deine Android-Apps
 
 ARCH LINUX (OPTIONAL)
-Der Launcher läuft auch ohne. Wenn du willst, lädt Omalauncher Arch Linux ARM herunter und startet es mit proot, ganz ohne Root.
+Der Launcher läuft auch ohne. Wenn du willst, lädt Launcher-BestGSI Arch Linux ARM herunter und startet es mit proot, ganz ohne Root.
 • Linux-Apps öffnen sich in eigenen Fenstern, jedes mit eigener Karte in den letzten Apps
-• Omalauncher ist der Wayland-Compositor, also laufen grafische Apps wie foot
+• Launcher-BestGSI ist der Wayland-Compositor, also laufen grafische Apps wie foot
 • Pakete aus Arch Linux ARM und dem AUR suchen und installieren
 • Terminal-Widgets, die Befehle auf deinem Startbildschirm ausführen
 • Files, ein Dateimanager für den Linux-Home-Ordner und die Ordner deines Handys, die du auswählst: Dateien kopieren, verschieben, umbenennen, löschen, öffnen und teilen
@@ -32,6 +32,6 @@ SPRACHEN
 English, Bahasa Indonesia, Español, Português, Deutsch, 简体中文, 繁體中文, Русский, 日本語, Українська, Français, Türkçe, Italiano, Tiếng Việt, العربية, فارسی, 한국어, Čeština, Magyar, Polski und ไทย.
 
 DATENSCHUTZ
-Kein Konto, keine Werbung, kein Tracking. Omalauncher geht nur ins Internet, um Themes, Widgets, das Wetter und, wenn du willst, Linux und seine Pakete zu laden.
+Kein Konto, keine Werbung, kein Tracking. Launcher-BestGSI geht nur ins Internet, um Themes, Widgets, das Wetter und, wenn du willst, Linux und seine Pakete zu laden.
 
-Omalauncher ist ein unabhängiges Projekt und gehört weder zu Omarchy noch zu Arch Linux.
+Launcher-BestGSI ist ein unabhängiges Projekt und gehört weder zu Omarchy noch zu Arch Linux.

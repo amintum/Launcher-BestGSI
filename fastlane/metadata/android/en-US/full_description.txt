@@ -1,4 +1,4 @@
-Omalauncher is a keyboard-friendly home screen that brings the look of Omarchy to Android, and can run a full Arch Linux ARM system next to your phone apps.
+Launcher-BestGSI is a keyboard-friendly home screen that brings the look of Omarchy to Android, and can run a full Arch Linux ARM system next to your phone apps.
 
 THEMES
 Pick from 22 Omarchy themes: Tokyo Night, Catppuccin, Gruvbox, Nord, Rose Pine, Kanagawa, Everforest and more. Each theme colors the whole launcher and comes with its own wallpapers, which you can also use as a live wallpaper.
@@ -11,9 +11,9 @@ HOME SCREEN, WIDGETS AND FACES
 • An app drawer with search for all your Android apps
 
 ARCH LINUX (OPTIONAL)
-The launcher works without it. If you want it, Omalauncher downloads Arch Linux ARM and runs it with proot, without root.
+The launcher works without it. If you want it, Launcher-BestGSI downloads Arch Linux ARM and runs it with proot, without root.
 • Linux apps open as their own windows, each with its own card in Recents
-• Omalauncher is the Wayland compositor, so graphical apps like foot work
+• Launcher-BestGSI is the Wayland compositor, so graphical apps like foot work
 • Search and install packages from Arch Linux ARM and the AUR
 • Terminal widgets that run commands on your home screen
 • Files, a file manager for the Linux home folder and the phone folders you pick: copy, move, rename, delete, open and share files
@@ -32,6 +32,6 @@ LANGUAGES
 English, Bahasa Indonesia, Español, Português, Deutsch, 简体中文, 繁體中文, Русский, 日本語, Українська, Français, Türkçe, Italiano, Tiếng Việt, العربية, فارسی, 한국어, Čeština, Magyar, Polski and ไทย.
 
 PRIVACY
-No account, no ads, no tracking. Omalauncher only connects to the internet to download themes, widgets, weather and, if you choose, Linux and its packages.
+No account, no ads, no tracking. Launcher-BestGSI only connects to the internet to download themes, widgets, weather and, if you choose, Linux and its packages.
 
-Omalauncher is an independent project and is not affiliated with Omarchy or Arch Linux.
+Launcher-BestGSI is an independent project and is not affiliated with Omarchy or Arch Linux.

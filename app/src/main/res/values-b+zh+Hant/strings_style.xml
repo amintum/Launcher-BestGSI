@@ -109,7 +109,7 @@
     <string name="style_keyboard_button">鍵盤按鈕</string>
     <string name="style_keyboard_button_hint">終端機和 Linux 應用程式角落的 ⌨ · 隱藏後，輕觸游標所在的行即可開啟鍵盤</string>
     <string name="style_terminal_opens_in">開啟方式</string>
-    <string name="style_terminal_built_in_hint">omaterminal：Omalauncher 內建的終端機，像在其他應用程式中一樣使用手機鍵盤 · 對之後開啟的終端機生效</string>
+    <string name="style_terminal_built_in_hint">omaterminal：Launcher-BestGSI 內建的終端機，像在其他應用程式中一樣使用手機鍵盤 · 對之後開啟的終端機生效</string>
     <plurals name="style_terminal_size">
         <item quantity="other">%1$s pt · 直向 %2$d 欄</item>
     </plurals>

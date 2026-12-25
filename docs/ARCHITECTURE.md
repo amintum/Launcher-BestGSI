@@ -1,6 +1,6 @@
 # Architecture
 
-How Omalauncher is put together, for anyone working on it.
+How Launcher-BestGSI is put together, for anyone working on it.
 
 An Android home-screen launcher that runs Arch Linux ARM under proot and acts
 as its Wayland compositor. The home screen (widgets, pinned apps, the bar
@@ -22,9 +22,9 @@ never touches it: `files/omarchy` is `~/.local/share/omarchy` and
 
 ## Source layout
 
-Paths are under `app/src/main/kotlin/dev/omalauncher/` unless they start with
+Paths are under `app/src/main/kotlin/dev/bestgsi/launcher/` unless they start with
 a module folder; the OWL language is under
-`owl/src/main/kotlin/dev/omalauncher/widgets/`.
+`owl/src/main/kotlin/dev/bestgsi/launcher/widgets/`.
 
 - the package root: the `Application`, `Runtime` (the one object that holds
   the launcher's services and wires them together), and the activities and

@@ -38,7 +38,7 @@ Skip an issue when:
   `gh pr list --state all --search 'head:crash/<first 8 of id>'`;
 - its `lastVersionCode` is older than the newest release with reports, and the
   code in its trace is gone or already guarded at `HEAD` (check, don't assume);
-- the trace has no frame from `dev.omalauncher` or from code the app calls
+- the trace has no frame from `dev.bestgsi.launcher` or from code the app calls
   directly, and no change in the app can avoid it (a driver hang in
   `libGLES_mali.so`, a `nativePollOnce` ANR without a cause). Report these.
 

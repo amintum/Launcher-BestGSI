@@ -1,4 +1,4 @@
-Az Omalauncher egy billentyűzetbarát kezdőképernyő, amely az Omarchy megjelenését hozza el Androidra, és a telefon alkalmazásai mellett egy teljes Arch Linux ARM rendszert is tud futtatni.
+Az Launcher-BestGSI egy billentyűzetbarát kezdőképernyő, amely az Omarchy megjelenését hozza el Androidra, és a telefon alkalmazásai mellett egy teljes Arch Linux ARM rendszert is tud futtatni.
 
 TÉMÁK
 Válasszon 22 Omarchy-téma közül: Tokyo Night, Catppuccin, Gruvbox, Nord, Rose Pine, Kanagawa, Everforest és mások. Minden téma az egész launchert átszínezi, és saját háttérképeket hoz, amelyeket élő háttérképként is használhat.
@@ -11,9 +11,9 @@ KEZDŐKÉPERNYŐ, WIDGETEK ÉS KÉPERNYŐK
 • Alkalmazásfiók, amely az összes androidos alkalmazásában keres
 
 ARCH LINUX (OPCIONÁLIS)
-A launcher enélkül is működik. Ha szeretné, az Omalauncher letölti az Arch Linux ARM-et, és a proot segítségével, root nélkül futtatja.
+A launcher enélkül is működik. Ha szeretné, az Launcher-BestGSI letölti az Arch Linux ARM-et, és a proot segítségével, root nélkül futtatja.
 • A linuxos alkalmazások saját ablakban nyílnak meg, mindegyik saját kártyával a legutóbbi alkalmazások között
-• Az Omalauncher maga a Wayland-kompozitor, így a grafikus alkalmazások, például a foot is működnek
+• Az Launcher-BestGSI maga a Wayland-kompozitor, így a grafikus alkalmazások, például a foot is működnek
 • Csomagok keresése és telepítése az Arch Linux ARM-ből és az AUR-ból
 • Terminálwidgetek, amelyek parancsokat futtatnak a kezdőképernyőn
 • Fájlok: fájlkezelő a Linux saját mappájához és a telefon Ön által kiválasztott mappáihoz: fájlok másolása, áthelyezése, átnevezése, törlése, megnyitása és megosztása
@@ -32,6 +32,6 @@ NYELVEK
 English, Bahasa Indonesia, Español, Português, Deutsch, 简体中文, 繁體中文, Русский, 日本語, Українська, Français, Türkçe, Italiano, Tiếng Việt, العربية, فارسی, 한국어, Čeština, Magyar, Polski és ไทย.
 
 ADATVÉDELEM
-Nincs fiók, nincs reklám, nincs követés. Az Omalauncher csak azért csatlakozik az internethez, hogy témákat, widgeteket, időjárást és, ha Ön úgy dönt, Linuxot és csomagjait töltse le.
+Nincs fiók, nincs reklám, nincs követés. Az Launcher-BestGSI csak azért csatlakozik az internethez, hogy témákat, widgeteket, időjárást és, ha Ön úgy dönt, Linuxot és csomagjait töltse le.
 
-Az Omalauncher független projekt, nem áll kapcsolatban sem az Omarchyval, sem az Arch Linuxszal.
+Az Launcher-BestGSI független projekt, nem áll kapcsolatban sem az Omarchyval, sem az Arch Linuxszal.

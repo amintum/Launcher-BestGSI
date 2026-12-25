@@ -2,7 +2,7 @@
 set -euo pipefail
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
-PKG=dev.omalauncher
+PKG=dev.bestgsi.launcher
 
 usage() {
   cat >&2 <<'EOF'

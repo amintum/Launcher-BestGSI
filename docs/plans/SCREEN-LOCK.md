@@ -123,7 +123,7 @@ widget that covers the tile area cannot cover the way out.
 
 ### 1. Language
 
-`owl/src/main/kotlin/dev/omalauncher/widgets/lang/`
+`owl/src/main/kotlin/dev/bestgsi/launcher/widgets/lang/`
 
 - `Schema.kt`: `SINCE["lock"] = 12`.
 - `Builtins.kt`: `"lock" to 1..1`.
@@ -133,7 +133,7 @@ widget that covers the tile area cannot cover the way out.
 
 ### 2. Runtime
 
-`app/src/main/kotlin/dev/omalauncher/widgets/runtime/WidgetInstance.kt`
+`app/src/main/kotlin/dev/bestgsi/launcher/widgets/runtime/WidgetInstance.kt`
 
 - an `onLock: (Boolean) -> Unit` alongside `onScreen`, passed in the constructor and given a
   no-op default, so tests and previews need nothing;
@@ -143,7 +143,7 @@ widget that covers the tile area cannot cover the way out.
 
 ### 3. Home
 
-`app/src/main/kotlin/dev/omalauncher/ui/TerminalTiles.kt` — it already owns focus, lift and
+`app/src/main/kotlin/dev/bestgsi/launcher/ui/TerminalTiles.kt` — it already owns focus, lift and
 the keyboard, so it owns the lock too:
 
 - `private val lockedBy = mutableStateMapOf<Any, Unit>()` keyed by the widget instance
@@ -152,21 +152,21 @@ the keyboard, so it owns the lock too:
 - `fun lock(owner: Any, on: Boolean)` adds or removes, and `fun unlockAll()` for the chip;
 - `deactivate()` and the widget's disposal remove that widget's entry.
 
-`app/src/main/kotlin/dev/omalauncher/ui/Home.kt`
+`app/src/main/kotlin/dev/bestgsi/launcher/ui/Home.kt`
 
 - `homeSwipe(enabled = !terminals.typing && ... && !terminals.locked)`;
 - the prompt bar and the recent strip ignore taps while `locked`;
 - Back: the existing `BackHandler(enabled = terminals.typing)` stays first; a second
   `BackHandler(enabled = terminals.locked)` calls `unlockAll()`.
 
-`app/src/main/kotlin/dev/omalauncher/ui/HomeGrid.kt`
+`app/src/main/kotlin/dev/bestgsi/launcher/ui/HomeGrid.kt`
 
 - `HorizontalPager(..., userScrollEnabled = !locked)`;
 - the long-press arm returns early while locked.
 
 ### 4. The cue
 
-New `app/src/main/kotlin/dev/omalauncher/ui/LockCue.kt`: a `@Composable LockCue(onUnlock)`
+New `app/src/main/kotlin/dev/bestgsi/launcher/ui/LockCue.kt`: a `@Composable LockCue(onUnlock)`
 drawing the border and the chip, placed in `Home.kt`'s root `Box` after the pages and before
 the gesture-time overlays that must stay above it (none today). It uses `Palette.accent`,
 `corners`, the launcher's existing padding and text styles.

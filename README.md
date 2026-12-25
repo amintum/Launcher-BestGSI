@@ -1,7 +1,7 @@
-# Omalauncher
+# Launcher-BestGSI
 
 An Android home screen with the look of [Omarchy](https://omarchy.org), and an
-optional Arch Linux ARM system next to your phone apps. Omalauncher runs the
+optional Arch Linux ARM system next to your phone apps. Launcher-BestGSI runs the
 system under proot, without root, and is its Wayland compositor: every Linux
 window opens as its own Android task, with its own card in Recents.
 
@@ -129,14 +129,14 @@ itself, so Omarchy's Super+Space and Super+Enter can't be used.
 JAVA_HOME=<JDK 17> ./scripts/fetch-sherpa.sh  # sherpa-onnx, voice's speech recognition -> app/libs (needs unzip)
 ./gradlew :app:installFossDebug
 # optional: skip the 830 MB download on the device
-adb push ArchLinuxARM-aarch64-latest.tar.gz /sdcard/Android/data/dev.omalauncher/files/
+adb push ArchLinuxARM-aarch64-latest.tar.gz /sdcard/Android/data/dev.bestgsi.launcher/files/
 ```
 
 Tests: `./gradlew :owl:test :app:testFossDebugUnitTest`. `./gradlew :owl:owlJar`
 builds `owl/build/cli/owl.jar`, the checker the widget store's CI runs.
 
 In debug builds you can launch guest commands with
-`adb shell am start -n dev.omalauncher/.MainActivity --es exec foot`.
+`adb shell am start -n dev.bestgsi.launcher/.MainActivity --es exec foot`.
 
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): the compositor, rendering, GPU
   acceleration, and how updates reach existing installs
@@ -165,5 +165,5 @@ licenses. The app also ships proot (GPL-2.0, built from Termux's source with
 built from source the way Termux builds them) and libghostty-vt (MIT) with what it builds in, listed in
 the app under settings › licenses.
 
-Omalauncher is an independent project and is not affiliated with or endorsed
+Launcher-BestGSI is an independent project and is not affiliated with or endorsed
 by Omarchy, Arch Linux, or the makers of the coding agents it installs.

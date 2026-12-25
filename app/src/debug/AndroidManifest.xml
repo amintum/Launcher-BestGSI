@@ -3,7 +3,7 @@
     <application>
         <activity
             android:name=".ui.terminal.SplashPreviewActivity"
-            android:theme="@style/Theme.Omalauncher.Window"
+            android:theme="@style/Theme.LauncherBestGSI.Window"
             android:exported="true" />
     </application>
 </manifest>

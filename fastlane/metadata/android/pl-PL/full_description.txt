@@ -1,4 +1,4 @@
-Omalauncher to ekran główny przyjazny klawiaturze, który przenosi wygląd Omarchy na Androida i potrafi uruchomić pełny system Arch Linux ARM obok aplikacji na telefonie.
+Launcher-BestGSI to ekran główny przyjazny klawiaturze, który przenosi wygląd Omarchy na Androida i potrafi uruchomić pełny system Arch Linux ARM obok aplikacji na telefonie.
 
 MOTYWY
 Wybierz jeden z 22 motywów Omarchy: Tokyo Night, Catppuccin, Gruvbox, Nord, Rose Pine, Kanagawa, Everforest i inne. Każdy motyw koloruje cały launcher i ma własne tapety, których możesz też używać jako tapety animowanej.
@@ -11,9 +11,9 @@ EKRAN GŁÓWNY, WIDŻETY I EKRANY
 • Szuflada aplikacji z wyszukiwarką wszystkich aplikacji na Androida
 
 ARCH LINUX (OPCJONALNIE)
-Launcher działa bez niego. Jeśli chcesz, Omalauncher pobierze Arch Linux ARM i uruchomi go przez proot, bez roota.
+Launcher działa bez niego. Jeśli chcesz, Launcher-BestGSI pobierze Arch Linux ARM i uruchomi go przez proot, bez roota.
 • Aplikacje linuksowe otwierają się we własnych oknach, każde z własną kartą w Ostatnich
-• Omalauncher jest kompozytorem Wayland, więc działają aplikacje graficzne, takie jak foot
+• Launcher-BestGSI jest kompozytorem Wayland, więc działają aplikacje graficzne, takie jak foot
 • Wyszukuj i instaluj pakiety z Arch Linux ARM i AUR
 • Widżety terminala, które uruchamiają polecenia na ekranie głównym
 • Pliki, menedżer plików dla katalogu domowego Linuksa i wybranych folderów telefonu: kopiuj, przenoś, zmieniaj nazwy, usuwaj, otwieraj i udostępniaj pliki
@@ -32,6 +32,6 @@ JĘZYKI
 English, Bahasa Indonesia, Español, Português, Deutsch, 简体中文, 繁體中文, Русский, 日本語, Українська, Français, Türkçe, Italiano, Tiếng Việt, العربية, فارسی, 한국어, Čeština, Magyar, Polski i ไทย.
 
 PRYWATNOŚĆ
-Bez konta, bez reklam, bez śledzenia. Omalauncher łączy się z internetem tylko po to, by pobrać motywy, widżety, pogodę i, jeśli zechcesz, Linuksa i jego pakiety.
+Bez konta, bez reklam, bez śledzenia. Launcher-BestGSI łączy się z internetem tylko po to, by pobrać motywy, widżety, pogodę i, jeśli zechcesz, Linuksa i jego pakiety.
 
-Omalauncher to niezależny projekt, niezwiązany z Omarchy ani z Arch Linux.
+Launcher-BestGSI to niezależny projekt, niezwiązany z Omarchy ani z Arch Linux.

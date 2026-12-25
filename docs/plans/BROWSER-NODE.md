@@ -171,7 +171,7 @@ toplevel. It has no `cpu`/`guest` side, and it does not need a package declarati
 
 ### 1. Language level and schema
 
-`owl/src/main/kotlin/dev/omalauncher/widgets/lang/Schema.kt`
+`owl/src/main/kotlin/dev/bestgsi/launcher/widgets/lang/Schema.kt`
 
 - Add the node:
 
@@ -192,11 +192,11 @@ toplevel. It has no `cpu`/`guest` side, and it does not need a package declarati
 - Add the matching `HANDLER_KINDS` entries restricted to `Browser`.
 - Add `ACTION_WORDS["web"]` with `back`, `forward`, `reload`, `stop`.
 
-`owl/src/main/kotlin/dev/omalauncher/widgets/lang/Builtins.kt`
+`owl/src/main/kotlin/dev/bestgsi/launcher/widgets/lang/Builtins.kt`
 
 - Add `"web" to 1..1` to `Builtins.actions`.
 
-`owl/src/main/kotlin/dev/omalauncher/widgets/lang/Compiler.kt`
+`owl/src/main/kotlin/dev/bestgsi/launcher/widgets/lang/Compiler.kt`
 
 - Bump `LEVEL` to `11`.
 - Add a `browser` flag to the compiler state and a `MAX_BROWSERS = 2` counter.
@@ -215,14 +215,14 @@ toplevel. It has no `cpu`/`guest` side, and it does not need a package declarati
   - check the words (`back`, `forward`, `reload`, `stop`);
   - `since("web", call.pos)`.
 
-`owl/src/main/kotlin/dev/omalauncher/widgets/lang/Program.kt`
+`owl/src/main/kotlin/dev/bestgsi/launcher/widgets/lang/Program.kt`
 
 - Add `val browser: Boolean = false` next to `val terminal`.
 - If a Browser count is useful to the UI, add `val browserCount: Int = 0`.
 
 ### 2. Runtime handle
 
-Add `app/src/main/kotlin/dev/omalauncher/ui/BrowserView.kt` (or
+Add `app/src/main/kotlin/dev/bestgsi/launcher/ui/BrowserView.kt` (or
 `ui/BrowserTiles.kt` if a separate registry is preferred). Keep the handle
 UI-lite, like `EmbeddedTerminal`: it is created before a `WebView` exists and survives
 tab switches.
@@ -250,7 +250,7 @@ class EmbeddedBrowser(
 }
 ```
 
-`app/src/main/kotlin/dev/omalauncher/widgets/runtime/WidgetInstance.kt`
+`app/src/main/kotlin/dev/bestgsi/launcher/widgets/runtime/WidgetInstance.kt`
 
 - Extend `Services` with:
 
@@ -288,7 +288,7 @@ class EmbeddedBrowser(
   `lastOrNull()` is the most recently created node; if there can be two, track the
   active one (see input below) and prefer it.
 
-`app/src/main/kotlin/dev/omalauncher/widgets/WidgetServices.kt`
+`app/src/main/kotlin/dev/bestgsi/launcher/widgets/WidgetServices.kt`
 
 - Implement `browser(...)` by constructing `EmbeddedBrowser(...)`. No `Runtime`
   registry is required if handles are owned by `WidgetInstance`.
@@ -297,7 +297,7 @@ class EmbeddedBrowser(
 
 ### 3. Rendering
 
-`app/src/main/kotlin/dev/omalauncher/widgets/render/Render.kt`
+`app/src/main/kotlin/dev/bestgsi/launcher/widgets/render/Render.kt`
 
 - Import `BrowserView` and `EmbeddedBrowser`.
 - Add the arm next to `Terminal`:
@@ -418,7 +418,7 @@ page swipes and drawer gestures still work.
 
 ### 6. Preview and owl-check
 
-`app/src/main/kotlin/dev/omalauncher/widgets/WidgetEngine.kt`
+`app/src/main/kotlin/dev/bestgsi/launcher/widgets/WidgetEngine.kt`
 
 In `preview(...)`, before rendering:
 
@@ -453,7 +453,7 @@ If a static preview is wanted later, capture a bitmap from the WebView after
 
 ### 8. Tests
 
-Language tests in `owl/src/test/kotlin/dev/omalauncher/widgets/lang/LangTest.kt`:
+Language tests in `owl/src/test/kotlin/dev/bestgsi/launcher/widgets/lang/LangTest.kt`:
 
 - `Browser` without `meta { owl: 18 }` fails with a "needs owl 18" message.
 - `meta { owl: 18 }` + `Browser { url: "https://example.com" }` compiles.
@@ -467,7 +467,7 @@ Language tests in `owl/src/test/kotlin/dev/omalauncher/widgets/lang/LangTest.kt`
 - `commands` contains the `browser GET …` shape.
 - A face and an app may use `Browser` (they share the node tables).
 
-Home-input tests in `app/src/test/kotlin/dev/omalauncher/ui/TileLiftTest.kt`:
+Home-input tests in `app/src/test/kotlin/dev/bestgsi/launcher/ui/TileLiftTest.kt`:
 
 - browser bounds are used for lift/cut when the browser is focused;
 - a tap outside deactivates it;

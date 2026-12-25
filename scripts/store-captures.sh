@@ -30,7 +30,7 @@ L10N="$HERE/../store/screenshots/l10n"
 RES="$HERE/../app/src/main/res"
 LANGS=(${LANGS:-en id es pt de zh ru ja uk tr it})
 SHIMS=files/arch/root/.local/share/mise/shims
-PKG=dev.omalauncher
+PKG=dev.bestgsi.launcher
 BACKUP=cache/store-backup.tar
 SIZE=1080x2400
 

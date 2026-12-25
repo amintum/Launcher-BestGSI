@@ -20,7 +20,7 @@ EOF
 
 root=$(cd "$(dirname "$0")/.." && pwd)
 key=${PLAY_KEY:-$root/fastlane/play-store-key.json}
-app=dev.omalauncher
+app=dev.bestgsi.launcher
 api=https://playdeveloperreporting.googleapis.com/v1beta1/apps/$app
 
 [ -f "$key" ] || { echo "No service account key at $key (see docs/RELEASING.md)" >&2; exit 1; }

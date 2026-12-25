@@ -6,7 +6,7 @@
 #include <string.h>
 #include <math.h>
 
-#define FN(name) Java_dev_omalauncher_widgets_render_SceneNative_##name
+#define FN(name) Java_dev_bestgsi_launcher_widgets_render_SceneNative_##name
 
 #define MAX_TRIANGLES 60000
 
