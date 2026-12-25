@@ -6,6 +6,8 @@
     <!-- The store's two titles, the widgets' and the apps'; a button in the header switches between them. -->
     <string name="store_widgets_title">widget store</string>
     <string name="store_apps_title">app store</string>
+    <!-- The store's name where the launcher shows it on its own, like the app drawer. -->
+    <string name="store_glow_name">Glow Store</string>
     <!-- Over the apps store's row of picked apps, above the list of every app. -->
     <string name="store_featured">featured</string>
 

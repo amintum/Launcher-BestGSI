@@ -80,7 +80,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import dev.bestgsi.launcher.R
-import dev.bestgsi.launcher.linux.Agent
 import dev.bestgsi.launcher.widgets.Market
 import dev.bestgsi.launcher.widgets.StoreMessage
 import dev.bestgsi.launcher.widgets.WidgetEngine
@@ -114,7 +113,6 @@ import dev.bestgsi.launcher.ui.takesPassedKeys
 @Composable
 fun StoreScreen(
     engine: WidgetEngine,
-    agents: List<Agent>,
     page: Int,
     theme: String?,
     onDismiss: () -> Unit,
@@ -210,7 +208,7 @@ fun StoreScreen(
                     )
                 }
                 val list = @Composable { modifier: Modifier ->
-                    StoreList(engine, market, faces, agents, page, theme, filter, ratingsOf, if (wide) picked?.key else null, modifier, select, onDismiss, onOpenApp)
+                    StoreList(engine, market, faces, page, theme, filter, ratingsOf, if (wide) picked?.key else null, modifier, select, onDismiss, onOpenApp)
                 }
                 when {
                     wide ->
@@ -310,7 +308,7 @@ private fun StoreSwitch(
     onSwitch: (OwlKind) -> Unit,
 ) {
     Row(Modifier.padding(end = 4.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        for (other in SHELVES - kind) Chip(stringResource(kindPlural(other)), selected = false) { onSwitch(other) }
+        for (other in SHELVES) Chip(stringResource(kindPlural(other)), selected = other == kind) { if (other != kind) onSwitch(other) }
     }
 }
 
@@ -332,7 +330,6 @@ private fun StoreList(
     engine: WidgetEngine,
     market: Market,
     faces: Market?,
-    agents: List<Agent>,
     page: Int,
     theme: String?,
     filter: StoreFilter,
@@ -346,7 +343,6 @@ private fun StoreList(
     val apps = market.kind == OwlKind.App
     val noun = stringResource(kindPlural(market.kind))
     val starsOf = { l: Listed -> StoreRating.average(ratingsOf(l).values) }
-    val scope = rememberCoroutineScope()
     val keyboard = LocalSoftwareKeyboardController.current
     Column(modifier) {
         val all = listed(market, faces)
@@ -393,39 +389,6 @@ private fun StoreList(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            if (market.kind == OwlKind.Widget && filter.tab == ALL && q.isEmpty()) {
-                item(key = "builtin", span = { GridItemSpan(maxLineSpan) }) {
-                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Caption(stringResource(R.string.store_builtin))
-                        Row(
-                            Modifier.bleed(PanelPadding).horizontalScroll(rememberScrollState()).padding(horizontal = PanelPadding),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        ) {
-                            BuiltInEntry(stringResource(R.string.store_terminal), stringResource(R.string.store_terminal_details), added = false, page = page) {
-                                scope.launch {
-                                    engine.addTerminalWidget(page)
-                                    onDismiss()
-                                }
-                            }
-                            for (agent in agents) {
-                                key(agent.bin) {
-                                    BuiltInEntry(
-                                        agent.name,
-                                        stringResource(R.string.store_agent_details, agent.command),
-                                        added = engine.hasAgentWidget(agent),
-                                        page = page,
-                                    ) {
-                                        scope.launch {
-                                            engine.addAgentWidget(agent, page)
-                                            onDismiss()
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
             // A lazy grid keeps its first item in view: without the row there while the catalog loads, that would be
             // the caption below, with the row scrolled away above it once it came.
             if (featuring) {
@@ -441,7 +404,6 @@ private fun StoreList(
             }
             item(key = "catalog", span = { GridItemSpan(maxLineSpan) }) {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Caption(stringResource(R.string.store_reviewed, noun, Market.REPO))
                     when {
                         loading && all.isEmpty() -> BasicText(stringResource(R.string.store_loading), style = Mono.copy(color = Palette.muted))
                         error != null && all.isEmpty() -> BasicText(error.resolve(), style = Mono.copy(color = Palette.red))
@@ -558,7 +520,6 @@ private fun StoreMessage.resolve() = if (arg == null) stringResource(text) else 
 
 private val CardIconSize = 32.dp
 
-private val BuiltInWidth = 180.dp
 private val DetailIconSize = 48.dp
 private val AppDetailIconSize = 72.dp
 
@@ -615,33 +576,6 @@ private fun Modifier.runningLine(
 }
 
 private const val RUNNING_LINE_MS = 2400
-
-@Composable
-private fun BuiltInEntry(
-    name: String,
-    details: String,
-    added: Boolean,
-    page: Int,
-    onAdd: () -> Unit,
-) {
-    Column(
-        Modifier
-            .width(BuiltInWidth)
-            .frame(1.dp, Palette.border, radius = 12.dp)
-            .clickable(enabled = !added, onClick = onAdd)
-            .padding(8.dp),
-        verticalArrangement = Arrangement.spacedBy(2.dp),
-    ) {
-        val small = Mono.copy(color = Palette.muted, fontSize = TextSize.Small)
-        BasicText(name, style = Mono.copy(fontSize = TextSize.Body), maxLines = 1, overflow = TextOverflow.Ellipsis)
-        BasicText(details, style = small, maxLines = 1, overflow = TextOverflow.Ellipsis)
-        if (added) {
-            BasicText(stringResource(R.string.store_on_home), style = small.copy(color = Palette.green), maxLines = 1)
-        } else {
-            BasicText(stringResource(R.string.store_tap_to_add, page), style = small, maxLines = 1, overflow = TextOverflow.Ellipsis)
-        }
-    }
-}
 
 @Composable
 private fun rememberPreview(

@@ -119,7 +119,7 @@ class Market(
         loading = true
         error = null
         try {
-            entries = withContext(Dispatchers.IO) { Catalog.parse(String(fetchCatalog(catalog, Locale.getDefault()) { httpGet(BASE + it) }), "${kind.word}s") }
+            entries = withContext(Dispatchers.IO) { Catalog.parse(String(fetchCatalog(catalog, Locale.getDefault()) { httpGet(BASE + it) }), "${kind.word}s").filter { !it.needsLinux } }
             refreshedAt = System.currentTimeMillis()
         } catch (e: Exception) {
             // A catalog the store doesn't publish yet (faces.json, before the first face) is an empty one.

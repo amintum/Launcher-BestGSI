@@ -176,7 +176,7 @@ fun HomeScreen(
                 "style", "themes" -> state.show(SettingsPage.Style)
                 "agents" -> state.show(SettingsPage.Agents)
                 "store" -> state.show(SettingsPage.Store)
-                "store:apps" -> state.show(SettingsPage.AppStore)
+                "store:apps" -> state.show(SettingsPage.Store)
                 "linux" -> state.show(SettingsPage.Linux)
                 "drawer" -> state.open()
                 "settings" -> state.show()

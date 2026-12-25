@@ -590,7 +590,7 @@ class Runtime(
         return if (mono) linuxApps.masks[id] else linuxApps.icons[id]
     }
 
-    val storeLabel get() = context.getString(R.string.store_apps_title)
+    val storeLabel get() = context.getString(R.string.store_glow_name)
 
     private var storeIcons: Triple<Int, Int, Pair<ImageBitmap, ImageBitmap>>? = null
 
@@ -766,7 +766,7 @@ class Runtime(
         InstantActivity.startInstantly(context, SettingsActivity.intent(context, page, homePage))
     }
 
-    fun openAppStore() = openSettings(SettingsPage.AppStore, widgets.activePage)
+    fun openAppStore() = openSettings(SettingsPage.Store, widgets.activePage)
 
     fun openOwlApp(name: String) {
         if (widgets.isApp(name)) InstantActivity.startInstantly(context, OwlAppActivity.intent(context, name))
