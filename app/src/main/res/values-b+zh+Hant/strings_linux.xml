@@ -67,14 +67,14 @@
     <string name="linux_agent_amp">來自 ampcode.com 的程式開發代理</string>
     <string name="linux_agent_commandcode">來自 commandcode.ai 的程式開發代理</string>
 
-    <string name="linux_welcome_title">把 omarchy 放上主畫面</string>
-    <string name="linux_welcome_body">Omarchy 的主題和桌布、你的 Android 應用程式，以及主畫面小工具。Arch Linux 再帶來終端機應用程式和程式開發代理，現在安裝，或之後在設定裡安裝都可以。</string>
+    <string name="linux_welcome_title">Thanks for using BestGSI</string>
+    <string name="linux_welcome_body">A Best Experience Awaits You, Lets GO!</string>
     <string name="linux_welcome_linux">linux</string>
     <string name="linux_welcome_choice">同時安裝 Arch Linux</string>
     <string name="linux_welcome_choice_detail">終端機應用程式、AI 代理、pacman · 下載約 1 GB，佔用 3 GB</string>
     <string name="linux_welcome_start">開始</string>
     <string name="linux_welcome_start_linux">開始並安裝 linux</string>
-    <string name="linux_welcome_start_hint">現在下載這個主題的桌布，並在背景下載 Omarchy 的其他主題（約 70 MB）。</string>
+    <string name="linux_welcome_start_hint">Make sure you are connected to the internet. It needs to download the theme wallpaper and other themes in the background.</string>
     <string name="linux_welcome_start_linux_hint">Linux 要下載約 1 GB（最好連 Wi-Fi），佔用 3 GB 空間。它會在背景安裝，大約 10 到 20 分鐘；主畫面馬上就能用。</string>
     <string name="linux_welcome_getting">正在取得 %1$s</string>
     <string name="linux_welcome_theme_failed">主題沒有下載成功</string>

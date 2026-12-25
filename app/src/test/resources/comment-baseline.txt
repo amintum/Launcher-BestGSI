@@ -116,7 +116,7 @@
 1 app/src/main/kotlin/dev/bestgsi/launcher/ui/settings/LinuxScreen.kt
 2 app/src/main/kotlin/dev/bestgsi/launcher/ui/settings/PermissionsScreen.kt
 3 app/src/main/kotlin/dev/bestgsi/launcher/ui/settings/SettingsScreen.kt
-3 app/src/main/kotlin/dev/bestgsi/launcher/ui/settings/Setup.kt
+2 app/src/main/kotlin/dev/bestgsi/launcher/ui/settings/Setup.kt
 3 app/src/main/kotlin/dev/bestgsi/launcher/ui/settings/StyleScreen.kt
 2 app/src/main/kotlin/dev/bestgsi/launcher/ui/settings/ThemeCatalogScreen.kt
 13 app/src/main/kotlin/dev/bestgsi/launcher/ui/store/ShareWidgetScreen.kt

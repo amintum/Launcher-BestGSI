@@ -61,14 +61,14 @@
     <string name="linux_agent_devin">A Cognition kódolóügynöke</string>
     <string name="linux_agent_amp">Kódolóügynök az ampcode.com oldalról</string>
     <string name="linux_agent_commandcode">Kódolóügynök a commandcode.ai oldalról</string>
-    <string name="linux_welcome_title">omarchy a kezdőképernyőn</string>
-    <string name="linux_welcome_body">Az Omarchy témái és háttérképei, az androidos alkalmazásai és widgetek a kezdőképernyőn. Az Arch Linux terminálos alkalmazásokat és kódolóügynököket ad hozzá, most vagy később a beállításokban.</string>
+    <string name="linux_welcome_title">Thanks for using BestGSI</string>
+    <string name="linux_welcome_body">A Best Experience Awaits You, Lets GO!</string>
     <string name="linux_welcome_linux">linux</string>
     <string name="linux_welcome_choice">az Arch Linux telepítése is</string>
     <string name="linux_welcome_choice_detail">terminálos alkalmazások, ügynökök, pacman · kb. 1 GB letöltés, 3 GB hely</string>
     <string name="linux_welcome_start">kezdés</string>
     <string name="linux_welcome_start_linux">kezdés és a linux telepítése</string>
-    <string name="linux_welcome_start_hint">Most letölti a téma háttérképét, a háttérben pedig az Omarchy többi témáját (körülbelül 70 MB).</string>
+    <string name="linux_welcome_start_hint">Make sure you are connected to the internet. It needs to download the theme wallpaper and other themes in the background.</string>
     <string name="linux_welcome_start_linux_hint">A Linux körülbelül 1 GB-ot tölt le, ezért a Wi-Fi a legjobb, és 3 GB helyet foglal. A háttérben települ 10–20 perc alatt; a kezdőképernyő azonnal használható.</string>
     <string name="linux_welcome_getting">letöltés: %1$s</string>
     <string name="linux_welcome_theme_failed">a témát nem sikerült letölteni</string>

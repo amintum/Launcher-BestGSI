@@ -94,15 +94,15 @@
     <string name="linux_agent_commandcode">commandcode.ai의 코딩 에이전트</string>
 
     <!-- The first-run screen. -->
-    <string name="linux_welcome_title">홈 화면에 Omarchy를</string>
-    <string name="linux_welcome_body">Omarchy의 테마와 배경화면, Android 앱, 홈 화면 위젯을 제공합니다. Arch Linux를 설치하면 터미널 앱과 코딩 에이전트도 쓸 수 있으며, 지금 또는 나중에 설정에서 설치할 수 있습니다.</string>
+    <string name="linux_welcome_title">Thanks for using BestGSI</string>
+    <string name="linux_welcome_body">A Best Experience Awaits You, Lets GO!</string>
     <!-- A section heading, shown in capitals. -->
     <string name="linux_welcome_linux">Linux</string>
     <string name="linux_welcome_choice">Arch Linux도 설정</string>
     <string name="linux_welcome_choice_detail">터미널 앱, 에이전트, pacman · 약 1 GB 다운로드, 3 GB 공간</string>
     <string name="linux_welcome_start">시작</string>
     <string name="linux_welcome_start_linux">시작하고 Linux 설정</string>
-    <string name="linux_welcome_start_hint">테마의 배경화면은 지금, Omarchy의 다른 테마(약 70 MB)는 백그라운드에서 다운로드합니다.</string>
+    <string name="linux_welcome_start_hint">Make sure you are connected to the internet. It needs to download the theme wallpaper and other themes in the background.</string>
     <string name="linux_welcome_start_linux_hint">Linux는 약 1 GB를 다운로드하므로 Wi-Fi를 권장하며, 3 GB의 공간을 차지합니다. 백그라운드에서 10~20분 동안 설치되며, 홈 화면은 바로 사용할 수 있습니다.</string>
     <!-- %1$s: the theme's name, lowercased. -->
     <string name="linux_welcome_getting">%1$s 가져오는 중</string>

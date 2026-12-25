@@ -696,3 +696,26 @@
 2026-12-15 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/cpp/scene3d.c | renamed JNI symbol prefix from Java_dev_omalauncher_ to Java_dev_bestgsi_launcher_
 2026-12-15 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/cpp/vt.c | renamed JNI symbol prefix from Java_dev_omalauncher_ to Java_dev_bestgsi_launcher_
 2026-12-15 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/cpp/wlbridge.c | renamed JNI symbol prefix from Java_dev_omalauncher_ to Java_dev_bestgsi_launcher_
+2026-12-15 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/kotlin/dev/bestgsi/launcher/ui/settings/Setup.kt | changed first-run title to BestGSILauncher, hid Linux setup section, simplified start button
+2026-12-15 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values/strings_linux.xml | replaced first-run welcome title, body, and start hint text
+2026-12-15 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-ar/strings_linux.xml | replaced first-run welcome title, body, and start hint text
+2026-12-15 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-b+zh+Hant/strings_linux.xml | replaced first-run welcome title, body, and start hint text
+2026-12-15 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-cs/strings_linux.xml | replaced first-run welcome title, body, and start hint text
+2026-12-15 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-de/strings_linux.xml | replaced first-run welcome title, body, and start hint text
+2026-12-15 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-es/strings_linux.xml | replaced first-run welcome title, body, and start hint text
+2026-12-15 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-fa/strings_linux.xml | replaced first-run welcome title, body, and start hint text
+2026-12-15 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-fr/strings_linux.xml | replaced first-run welcome title, body, and start hint text
+2026-12-15 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-hu/strings_linux.xml | replaced first-run welcome title, body, and start hint text
+2026-12-15 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-in/strings_linux.xml | replaced first-run welcome title, body, and start hint text
+2026-12-15 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-it/strings_linux.xml | replaced first-run welcome title, body, and start hint text
+2026-12-15 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-ja/strings_linux.xml | replaced first-run welcome title, body, and start hint text
+2026-12-15 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-ko/strings_linux.xml | replaced first-run welcome title, body, and start hint text
+2026-12-15 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-pl/strings_linux.xml | replaced first-run welcome title, body, and start hint text
+2026-12-15 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-pt/strings_linux.xml | replaced first-run welcome title, body, and start hint text
+2026-12-15 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-ru/strings_linux.xml | replaced first-run welcome title, body, and start hint text
+2026-12-15 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-th/strings_linux.xml | replaced first-run welcome title, body, and start hint text
+2026-12-15 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-tr/strings_linux.xml | replaced first-run welcome title, body, and start hint text
+2026-12-15 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-uk/strings_linux.xml | replaced first-run welcome title, body, and start hint text
+2026-12-15 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-vi/strings_linux.xml | replaced first-run welcome title, body, and start hint text
+2026-12-15 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-zh/strings_linux.xml | replaced first-run welcome title, body, and start hint text
+2026-12-15 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/test/resources/comment-baseline.txt | lowered Setup.kt comment baseline after removing its comment

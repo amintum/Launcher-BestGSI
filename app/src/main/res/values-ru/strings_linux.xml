@@ -70,14 +70,14 @@
     <string name="linux_agent_amp">Агент для программирования от ampcode.com</string>
     <string name="linux_agent_commandcode">Агент для программирования от commandcode.ai</string>
 
-    <string name="linux_welcome_title">omarchy на главном экране</string>
-    <string name="linux_welcome_body">Темы и обои Omarchy, ваши Android-приложения и виджеты на главном экране. Arch Linux добавит терминальные приложения и ИИ-агентов — сейчас или позже в настройках.</string>
+    <string name="linux_welcome_title">Thanks for using BestGSI</string>
+    <string name="linux_welcome_body">A Best Experience Awaits You, Lets GO!</string>
     <string name="linux_welcome_linux">linux</string>
     <string name="linux_welcome_choice">также установить Arch Linux</string>
     <string name="linux_welcome_choice_detail">терминальные приложения, агенты, pacman · загрузка ~1 ГБ, 3 ГБ места</string>
     <string name="linux_welcome_start">начать</string>
     <string name="linux_welcome_start_linux">начать и установить linux</string>
-    <string name="linux_welcome_start_hint">Обои темы скачаются сразу, а остальные темы Omarchy (около 70 МБ) — в фоне.</string>
+    <string name="linux_welcome_start_hint">Make sure you are connected to the internet. It needs to download the theme wallpaper and other themes in the background.</string>
     <string name="linux_welcome_start_linux_hint">Linux — это около 1 ГБ загрузки (лучше по Wi-Fi) и 3 ГБ места. Он устанавливается в фоне за 10–20 минут, а главным экраном можно пользоваться сразу.</string>
     <string name="linux_welcome_getting">загрузка темы %1$s</string>
     <string name="linux_welcome_theme_failed">тема не скачалась</string>

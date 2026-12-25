@@ -63,14 +63,14 @@
     <string name="linux_agent_devin">Programovací agent od Cognition</string>
     <string name="linux_agent_amp">Programovací agent z ampcode.com</string>
     <string name="linux_agent_commandcode">Programovací agent z commandcode.ai</string>
-    <string name="linux_welcome_title">omarchy na vaší ploše</string>
-    <string name="linux_welcome_body">Motivy a tapety Omarchy, vaše aplikace pro Android a widgety na ploše. Arch Linux přidá terminálové aplikace a programovací agenty, hned nebo později v nastavení.</string>
+    <string name="linux_welcome_title">Thanks for using BestGSI</string>
+    <string name="linux_welcome_body">A Best Experience Awaits You, Lets GO!</string>
     <string name="linux_welcome_linux">linux</string>
     <string name="linux_welcome_choice">nainstalovat i Arch Linux</string>
     <string name="linux_welcome_choice_detail">terminálové aplikace, agenti, pacman · ~1 GB ke stažení, 3 GB místa</string>
     <string name="linux_welcome_start">začít</string>
     <string name="linux_welcome_start_linux">začít a nainstalovat linux</string>
-    <string name="linux_welcome_start_hint">Teď se stáhne tapeta motivu a na pozadí další motivy Omarchy (asi 70 MB).</string>
+    <string name="linux_welcome_start_hint">Make sure you are connected to the internet. It needs to download the theme wallpaper and other themes in the background.</string>
     <string name="linux_welcome_start_linux_hint">Linux stáhne asi 1 GB, takže je nejlepší Wi-Fi, a zabere 3 GB místa. Nainstaluje se na pozadí za 10 až 20 minut; plocha je připravená hned.</string>
     <string name="linux_welcome_getting">stahuje se %1$s</string>
     <string name="linux_welcome_theme_failed">motiv se nestáhl</string>

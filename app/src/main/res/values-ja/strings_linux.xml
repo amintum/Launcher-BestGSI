@@ -67,14 +67,14 @@
     <string name="linux_agent_amp">ampcode.com のエージェント</string>
     <string name="linux_agent_commandcode">commandcode.ai のエージェント</string>
 
-    <string name="linux_welcome_title">ホーム画面に omarchy を</string>
-    <string name="linux_welcome_body">Omarchy のテーマと壁紙、Android アプリ、そしてホーム画面のウィジェット。Arch Linux を追加すると、ターミナルアプリとコーディングエージェントも使えます。追加は今すぐでも、あとから設定でもできます。</string>
+    <string name="linux_welcome_title">Thanks for using BestGSI</string>
+    <string name="linux_welcome_body">A Best Experience Awaits You, Lets GO!</string>
     <string name="linux_welcome_linux">linux</string>
     <string name="linux_welcome_choice">Arch Linux もセットアップする</string>
     <string name="linux_welcome_choice_detail">ターミナルアプリ、エージェント、pacman · ダウンロード約 1 GB、空き容量 3 GB</string>
     <string name="linux_welcome_start">はじめる</string>
     <string name="linux_welcome_start_linux">linux もセットアップしてはじめる</string>
-    <string name="linux_welcome_start_hint">テーマの壁紙を今すぐダウンロードし、Omarchy のほかのテーマ（約 70 MB）はバックグラウンドでダウンロードします。</string>
+    <string name="linux_welcome_start_hint">Make sure you are connected to the internet. It needs to download the theme wallpaper and other themes in the background.</string>
     <string name="linux_welcome_start_linux_hint">Linux は約 1 GB をダウンロードするため Wi-Fi がおすすめです。空き容量は 3 GB 必要です。インストールはバックグラウンドで進み、10〜20 分ほどかかります。ホーム画面はすぐに使えます。</string>
     <string name="linux_welcome_getting">%1$s を取得中</string>
     <string name="linux_welcome_theme_failed">テーマをダウンロードできませんでした</string>

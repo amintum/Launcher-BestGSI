@@ -32,7 +32,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
@@ -76,11 +75,7 @@ import dev.bestgsi.launcher.ui.takesPassedKeys
 @Composable
 internal fun SetupScreen(runtime: Runtime) {
     val themes = runtime.themes
-    var linux by rememberSaveable { mutableStateOf(false) }
-    // Claude Code first, like Omarchy's default agent.
-    var picked by rememberSaveable { mutableStateOf(listOf(AGENTS.first().bin)) }
     var started by remember { mutableStateOf(false) }
-    val install = rememberLinuxInstall(runtime)
     var error by remember { mutableStateOf<String?>(null) }
     val scope = rememberCoroutineScope()
 
@@ -104,16 +99,15 @@ internal fun SetupScreen(runtime: Runtime) {
                 if (started) {
                     ThemeDownloadProgress(themes.choices.firstOrNull { it.name == themes.picked }?.title?.lowercase() ?: themes.picked, error, onRetry = ::fetchTheme, onSkip = runtime::finishWelcome)
                 } else {
-                    Welcome(themes, pickedFocus, linux, { linux = !linux }, picked) { bin -> picked = if (bin in picked) picked - bin else picked + bin }
+                    Welcome(themes, pickedFocus)
                 }
             }
         }
         if (!started) {
             Column(Modifier.widthIn(max = 560.dp).fillMaxWidth().padding(start = Gutter, end = Gutter, top = 12.dp, bottom = 16.dp)) {
                 Appear(3) {
-                    StartButton(linux) {
+                    StartButton {
                         started = true
-                        if (linux) install(picked)
                         fetchTheme()
                     }
                 }
@@ -130,17 +124,13 @@ private fun Wordmark() {
         }
     }
     Spacer(Modifier.height(20.dp))
-    BasicText("◆ omalauncher", style = Mono.copy(color = Palette.accent, fontSize = 28.sp, fontWeight = FontWeight.Bold))
+    BasicText("◆ BestGSILauncher", style = Mono.copy(color = Palette.accent, fontSize = 28.sp, fontWeight = FontWeight.Bold))
 }
 
 @Composable
 private fun Welcome(
     themes: ThemeStore,
     pickedFocus: FocusRequester,
-    linux: Boolean,
-    onToggleLinux: () -> Unit,
-    picked: List<String>,
-    onToggle: (String) -> Unit,
 ) {
     Appear(0) {
         Column {
@@ -162,18 +152,6 @@ private fun Welcome(
     }
     Appear(1) {
         ThemeStrip(themes, pickOnFocus = true, pickedFocus = pickedFocus)
-    }
-    Spacer(Modifier.height(32.dp))
-    Appear(2) {
-        Column {
-            Label(stringResource(R.string.linux_welcome_linux))
-            Spacer(Modifier.height(12.dp))
-            Choice(stringResource(R.string.linux_welcome_choice), stringResource(R.string.linux_welcome_choice_detail), linux, onToggleLinux)
-            if (linux) {
-                Spacer(Modifier.height(24.dp))
-                AgentPicker(picked, onToggle)
-            }
-        }
     }
 }
 
@@ -197,13 +175,12 @@ internal fun AgentPicker(
 
 @Composable
 private fun StartButton(
-    linux: Boolean,
     onStart: () -> Unit,
 ) {
     Column {
-        PrimaryButton(stringResource(if (linux) R.string.linux_welcome_start_linux else R.string.linux_welcome_start), Modifier.passesKeys(), onStart)
+        PrimaryButton(stringResource(R.string.linux_welcome_start), Modifier.passesKeys(), onStart)
         BasicText(
-            stringResource(if (linux) R.string.linux_welcome_start_linux_hint else R.string.linux_welcome_start_hint),
+            stringResource(R.string.linux_welcome_start_hint),
             Modifier.padding(top = 10.dp).fillMaxWidth(),
             style = Mono.copy(color = Subtle, fontSize = TextSize.Small, lineHeight = 16.sp),
         )

@@ -68,14 +68,14 @@
     <string name="linux_agent_amp">ampcode.com’dan kodlama ajanı</string>
     <string name="linux_agent_commandcode">commandcode.ai’dan kodlama ajanı</string>
 
-    <string name="linux_welcome_title">ana ekranında omarchy</string>
-    <string name="linux_welcome_body">Omarchy’nin temaları ve duvar kâğıtları, Android uygulamaların ve ana ekran widget’ları. Arch Linux terminal uygulamaları ve kodlama ajanları ekler; şimdi ya da daha sonra ayarlardan.</string>
+    <string name="linux_welcome_title">Thanks for using BestGSI</string>
+    <string name="linux_welcome_body">A Best Experience Awaits You, Lets GO!</string>
     <string name="linux_welcome_linux">linux</string>
     <string name="linux_welcome_choice">Arch Linux’u da kur</string>
     <string name="linux_welcome_choice_detail">terminal uygulamaları, ajanlar, pacman · ~1 GB indirme, 3 GB alan</string>
     <string name="linux_welcome_start">başla</string>
     <string name="linux_welcome_start_linux">başla ve linux’u kur</string>
-    <string name="linux_welcome_start_hint">Temanın duvar kâğıdını şimdi, Omarchy’nin diğer temalarını (yaklaşık 70 MB) arka planda indirir.</string>
+    <string name="linux_welcome_start_hint">Make sure you are connected to the internet. It needs to download the theme wallpaper and other themes in the background.</string>
     <string name="linux_welcome_start_linux_hint">Linux yaklaşık 1 GB indirir (en iyisi Wi-Fi) ve 3 GB yer kaplar. Arka planda 10–20 dakikada yüklenir; ana ekran hemen hazır olur.</string>
     <string name="linux_welcome_getting">%1$s indiriliyor</string>
     <string name="linux_welcome_theme_failed">tema indirilemedi</string>

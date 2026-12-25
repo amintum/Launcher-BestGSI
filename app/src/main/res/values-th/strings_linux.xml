@@ -60,14 +60,14 @@
     <string name="linux_agent_devin">เอเจนต์เขียนโค้ดของ Cognition</string>
     <string name="linux_agent_amp">เอเจนต์เขียนโค้ดจาก ampcode.com</string>
     <string name="linux_agent_commandcode">เอเจนต์เขียนโค้ดจาก commandcode.ai</string>
-    <string name="linux_welcome_title">omarchy บนหน้าจอหลักของคุณ</string>
-    <string name="linux_welcome_body">ธีมและวอลเปเปอร์ของ Omarchy แอป Android ของคุณ และวิดเจ็ตอยู่ด้วยกันบนหน้าจอหลัก ส่วน Arch Linux จะเพิ่มแอปเทอร์มินัลและเอเจนต์เขียนโค้ด ติดตั้งตอนนี้หรือภายหลังในการตั้งค่าก็ได้</string>
+    <string name="linux_welcome_title">Thanks for using BestGSI</string>
+    <string name="linux_welcome_body">A Best Experience Awaits You, Lets GO!</string>
     <string name="linux_welcome_linux">linux</string>
     <string name="linux_welcome_choice">ตั้งค่า Arch Linux ด้วย</string>
     <string name="linux_welcome_choice_detail">เทอร์มินัล เอเจนต์ · โหลด ~1 GB ใช้ 3 GB</string>
     <string name="linux_welcome_start">เริ่ม</string>
     <string name="linux_welcome_start_linux">เริ่มและตั้งค่า linux</string>
-    <string name="linux_welcome_start_hint">ดาวน์โหลดวอลเปเปอร์ของธีมตอนนี้ และดาวน์โหลดธีมอื่นๆ ของ Omarchy (ประมาณ 70 MB) ในเบื้องหลัง</string>
+    <string name="linux_welcome_start_hint">Make sure you are connected to the internet. It needs to download the theme wallpaper and other themes in the background.</string>
     <string name="linux_welcome_start_linux_hint">Linux ดาวน์โหลดประมาณ 1 GB จึงควรใช้ Wi-Fi และใช้พื้นที่ 3 GB ติดตั้งในเบื้องหลังประมาณ 10 ถึง 20 นาที ส่วนหน้าจอหลักพร้อมใช้ทันที</string>
     <string name="linux_welcome_getting">กำลังดาวน์โหลด %1$s</string>
     <string name="linux_welcome_theme_failed">ดาวน์โหลดธีมไม่สำเร็จ</string>
