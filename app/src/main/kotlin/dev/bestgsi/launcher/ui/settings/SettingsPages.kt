@@ -112,14 +112,9 @@ private fun SettingsPage(
                 onDismiss = close,
                 onStyle = { stack.push(SettingsPage.Style) },
                 onPages = { stack.push(SettingsPage.Pages) },
-                onAgents = { stack.push(SettingsPage.Agents) },
-                onPackages = { stack.push(SettingsPage.Packages) },
-                onLinux = { stack.push(SettingsPage.Linux) },
                 onLicenses = { stack.push(SettingsPage.Licenses) },
                 onGestures = { stack.push(SettingsPage.Gestures) },
                 onPermissions = { stack.push(SettingsPage.Permissions) },
-                onComputers = { stack.push(SettingsPage.Computers) },
-                onHallOfFame = { stack.push(SettingsPage.HallOfFame) },
             )
         SettingsPage.Style -> StyleScreen(runtime, onDismiss = close, onBrowse = { stack.push(SettingsPage.Themes) }, onAgent = ::agent)
         SettingsPage.Pages -> {

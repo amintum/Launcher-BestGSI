@@ -1,12 +1,9 @@
 package dev.bestgsi.launcher.ui.settings
 
 import dev.bestgsi.launcher.ui.LocalPanelScrollEnd
-import android.app.role.RoleManager
 import android.content.Intent
 import android.provider.Settings
 import androidx.annotation.StringRes
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -16,7 +13,6 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import dev.bestgsi.launcher.net.GitHubStars
 import dev.bestgsi.launcher.system.openUrl
 import dev.bestgsi.launcher.ui.frame
 import androidx.compose.foundation.clickable
@@ -83,14 +79,9 @@ fun SettingsScreen(
     onDismiss: () -> Unit,
     onStyle: () -> Unit,
     onPages: () -> Unit,
-    onAgents: () -> Unit,
-    onPackages: () -> Unit,
-    onLinux: () -> Unit,
     onLicenses: () -> Unit,
     onGestures: () -> Unit,
     onPermissions: () -> Unit,
-    onComputers: () -> Unit,
-    onHallOfFame: () -> Unit,
 ) {
     val context = LocalContext.current
     val linux by runtime.bootstrap.state.collectAsState()
@@ -98,35 +89,13 @@ fun SettingsScreen(
     var localNetworkMissing by remember { mutableStateOf(LocalNetwork.missing(context)) }
     // Once Android won't show its dialog any more, the switch is in the app's own settings.
     val askLocalNetwork = rememberAskPermission(LocalNetwork.PERMISSION) { localNetworkMissing = !it }
-    val roles = remember { context.getSystemService(RoleManager::class.java) }
-    val homeRoleMissing = { roles.isRoleAvailable(RoleManager.ROLE_HOME) && !roles.isRoleHeld(RoleManager.ROLE_HOME) }
-    var notHome by remember { mutableStateOf(homeRoleMissing()) }
     LifecycleResumeEffect(Unit) {
-        notHome = homeRoleMissing()
         localNetworkMissing = LocalNetwork.missing(context)
         onPauseOrDispose {}
     }
-    val askHome =
-        rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) {
-            notHome = homeRoleMissing()
-            // Android stops asking after earlier refusals: the choice is then in its home app settings.
-            if (notHome) context.startActivity(Intent(Settings.ACTION_HOME_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-        }
     LaunchedEffect(Unit) { runtime.announcements.check() }
     AnnouncementDialog(runtime)
     OverlayPanel(stringResource(R.string.settings_title), onDismiss, contentWidth = ReadingWidth, scrollsUnderBars = true) {
-        val linuxStatus =
-            when (val l = linux) {
-                LinuxState.Installed -> stringResource(if (runtime.linuxStopped) R.string.settings_linux_stopped else R.string.settings_linux_installed)
-                is LinuxState.Installing ->
-                    l.progress?.let { stringResource(R.string.settings_linux_installing_percent, (it * 100).toInt(), stringResource(l.stage.label)) }
-                        ?: stringResource(R.string.settings_linux_installing, stringResource(l.stage.label))
-                is LinuxState.Failed -> stringResource(R.string.settings_linux_failed)
-                LinuxState.Removing -> stringResource(R.string.settings_linux_removing)
-                LinuxState.Checking -> stringResource(R.string.settings_checking)
-                LinuxState.NotInstalled -> stringResource(R.string.settings_linux_not_installed)
-            }
-        val needsLinux = stringResource(R.string.settings_needs_linux)
         val rows =
             listOfNotNull(
                 SettingsRow(R.string.settings_style, runtime.themes.current?.title ?: stringResource(R.string.settings_style_subtitle), onStyle),
@@ -137,25 +106,6 @@ fun SettingsScreen(
                     onGestures,
                 ),
                 languageRow(),
-                SettingsRow(R.string.settings_linux, linuxStatus, onLinux),
-                if (installed) {
-                    SettingsRow(
-                        R.string.settings_agents,
-                        runtime.agents.default?.let { stringResource(R.string.settings_agents_default, it.name) } ?: stringResource(R.string.settings_agents_install),
-                        onAgents,
-                    )
-                } else {
-                    SettingsRow(R.string.settings_agents, needsLinux, onLinux)
-                },
-                SettingsRow(R.string.settings_packages, if (installed) stringResource(R.string.settings_packages_subtitle) else needsLinux, if (installed) onPackages else onLinux),
-                SettingsRow(R.string.link_computers_title, linkedComputersStatus(runtime), onComputers),
-                if (notHome) {
-                    SettingsRow(R.string.settings_home_app, stringResource(R.string.settings_home_app_subtitle)) {
-                        askHome.launch(roles.createRequestRoleIntent(RoleManager.ROLE_HOME))
-                    }
-                } else {
-                    null
-                },
                 if (localNetworkMissing) {
                     SettingsRow(R.string.settings_local_network, stringResource(R.string.settings_local_network_subtitle)) {
                         askLocalNetwork()
@@ -173,7 +123,7 @@ fun SettingsScreen(
             UpdatesBox(runtime, installed)
             if (installed) SetupUpdates(runtime)
             SettingsRows(rows)
-            CommunityChips(runtime, onHallOfFame)
+            CommunityChips()
         }
     }
 }
@@ -206,7 +156,7 @@ private fun SettingsRows(rows: List<SettingsRow>) {
                 var open by remember { mutableStateOf(false) }
                 Row(
                     when (row.title) {
-                        R.string.settings_home_app, R.string.settings_local_network -> Modifier.passesKeys(next)
+                        R.string.settings_local_network -> Modifier.passesKeys(next)
                         R.string.settings_android -> Modifier.focusRequester(next)
                         else -> Modifier
                     }.card(onClick = { if (row.menu != null) open = !open else row.onClick() }),
@@ -369,24 +319,14 @@ private fun ago(millis: Long): String {
 }
 
 @Composable
-private fun CommunityChips(
-    runtime: Runtime,
-    onHallOfFame: () -> Unit,
-) {
+private fun CommunityChips() {
     val context = LocalContext.current
-    val stars = runtime.gitHubStars
-    LaunchedEffect(Unit) {
-        stars.check()
-        runtime.hallOfFame.refresh()
-    }
     FlowRow(
         Modifier.fillMaxWidth().padding(top = 16.dp, bottom = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        CommunityChip(Icons.X, HallOfFame.AUTHOR_HANDLE) { context.openUrl(HallOfFame.AUTHOR_URL) }
-        CommunityChip(Icons.GitHub, "★ " + (stars.count?.let(GitHubStars::label) ?: "")) { context.openUrl(GitHubStars.REPO_URL) }
-        CommunityChip(Icons.X, stringResource(R.string.settings_hall_of_fame), onHallOfFame)
+        CommunityChip(Icons.GitHub, stringResource(R.string.settings_amintum)) { context.openUrl("https://github.com/amintum") }
     }
 }
 

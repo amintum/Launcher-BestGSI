@@ -41,7 +41,7 @@
     <string name="settings_local_network">الشبكة المحلية</string>
     <string name="settings_local_network_subtitle">السماح للأدوات و linux بالوصول إلى طابعتك، home assistant، …</string>
     <string name="settings_permissions">الأذونات</string>
-    <string name="settings_permissions_subtitle">الميكروفون، الموقع، الملفات، …</string>
+    <string name="settings_permissions_subtitle">الموقع، الملفات، …</string>
 
     <!-- The permissions screen (ui/settings/PermissionsScreen.kt). Its rows reuse settings_local_network. -->
     <string name="permissions_title">الأذونات</string>
@@ -54,16 +54,14 @@
     <string name="permissions_folders_remove">إزالة</string>
     <string name="permissions_folders_cant_keep">لم يسمح android للمشغّل بالاحتفاظ بهذا المجلد</string>
     <string name="permissions_folders_no_picker">اختيار المجلدات غير متوفر على هذا الهاتف</string>
-    <string name="permissions_note">يمكن للأدوات والوكلاء استخدام كل ما هو مفعّل هنا. المفاتيح بيد android: التفعيل يطلب الإذن، والإيقاف يفتح إعدادات android الخاصة به</string>
+    <string name="permissions_note">يمكن للأدوات استخدام كل ما هو مفعّل هنا. المفاتيح بيد android: التفعيل يطلب الإذن، والإيقاف يفتح إعدادات android الخاصة به</string>
     <!-- %1$s is what uses the permission, like "the prompt bar's mic". -->
     <string name="permissions_on">مفعّل · ⁨%1$s⁩</string>
     <string name="permissions_off">غير مفعّل · ⁨%1$s⁩</string>
-    <string name="permissions_mic">الميكروفون</string>
-    <string name="permissions_mic_uses">ميكروفون شريط الإدخال، الصوت، الأدوات التي تستمع</string>
     <string name="permissions_location">الموقع</string>
-    <string name="permissions_location_uses">تقريبي · أدوات مثل الطقس، أثناء ظهورها على الشاشة · الوكلاء عبر omalauncher location</string>
+    <string name="permissions_location_uses">تقريبي · أدوات مثل الطقس، أثناء ظهورها على الشاشة</string>
     <string name="permissions_calendar">التقويم</string>
-    <string name="permissions_calendar_uses">أحداثك، للقراءة فقط · أدوات التقويم · الوكلاء عبر omalauncher calendar</string>
+    <string name="permissions_calendar_uses">أحداثك، للقراءة فقط · أدوات التقويم</string>
     <string name="permissions_call_log">سجل المكالمات</string>
     <string name="permissions_call_log_uses">مكالماتك، وحذف ما تسحبه جانبا · تطبيقات الهاتف</string>
     <string name="permissions_sms">الرسائل النصية</string>
@@ -79,9 +77,7 @@
     <string name="permissions_kept_calls">المكالمات المحفوظة</string>
     <string name="permissions_kept_calls_uses">واتساب وماسنجر، ومكالمات الهاتف عند غياب سجل المكالمات، من إشعاراتها · على الهاتف فقط · إيقافها يحذفها</string>
     <string name="permissions_bluetooth">بلوتوث</string>
-    <string name="permissions_bluetooth_uses">بطاريات AirPods وإعداداتها · أدوات AirPods · الوكلاء عبر omalauncher airpods</string>
-    <string name="permissions_notifications">الإشعارات</string>
-    <string name="permissions_notifications_uses">نظام linux أثناء عمله، والأدوات التي ترسل إليك إشعارات</string>
+    <string name="permissions_bluetooth_uses">بطاريات AirPods وإعداداتها · أدوات AirPods</string>
     <string name="permissions_notification_access">الوصول إلى الإشعارات</string>
     <string name="permissions_notification_access_uses">نقاط الإشعارات، ما يتم تشغيله الآن، ووضع عدم الإزعاج للأدوات</string>
 
@@ -101,11 +97,7 @@
     <string name="settings_system_updates">تحديثات النظام</string>
     <string name="settings_widget_updates">الأدوات</string>
     <!-- The updates box's section for a newer launcher, on Google Play (Play builds) or GitHub releases (GitHub builds). -->
-    <string name="settings_launcher_updates">المشغّل</string>
-    <string name="settings_launcher_update_available">يتوفر إصدار جديد من Launcher-BestGSI على Google Play</string>
-    <string name="settings_launcher_update_failed">تعذر على Google Play تحديث Launcher-BestGSI</string>
     <!-- The running version and the newer one on GitHub releases (GitHub builds). -->
-    <string name="settings_launcher_update_github">⁨Launcher-BestGSI %1$s → %2$s⁩ على GitHub</string>
     <string name="settings_update_all">تحديث الكل</string>
     <string name="settings_check">تحقق</string>
     <string name="settings_update">تحديث</string>

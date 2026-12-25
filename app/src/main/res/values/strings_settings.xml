@@ -2,6 +2,7 @@
 <!-- The settings hub (ui/SettingsScreen.kt). -->
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="settings_title">settings</string>
+    <string name="settings_amintum">amintum</string>
 
     <string name="settings_style">style</string>
     <string name="settings_style_subtitle">theme, background, home screen</string>
@@ -37,7 +38,7 @@
     <string name="settings_local_network">local network</string>
     <string name="settings_local_network_subtitle">let widgets and linux reach your printer, home assistant, …</string>
     <string name="settings_permissions">permissions</string>
-    <string name="settings_permissions_subtitle">microphone, location, files, …</string>
+    <string name="settings_permissions_subtitle">location, files, …</string>
 
     <!-- The permissions screen (ui/settings/PermissionsScreen.kt). Its rows reuse settings_local_network. -->
     <string name="permissions_title">permissions</string>
@@ -50,16 +51,14 @@
     <string name="permissions_folders_remove">remove</string>
     <string name="permissions_folders_cant_keep">android didn\'t let the launcher keep that folder</string>
     <string name="permissions_folders_no_picker">this phone has no folder picker</string>
-    <string name="permissions_note">widgets and agents can use whatever is on here. android keeps the switches: turn on asks, turn off opens android\'s settings for it</string>
+    <string name="permissions_note">widgets can use whatever is on here. android keeps the switches: turn on asks, turn off opens android\'s settings for it</string>
     <!-- %1$s is what uses the permission, like "the prompt bar's mic". -->
     <string name="permissions_on">on · %1$s</string>
     <string name="permissions_off">off · %1$s</string>
-    <string name="permissions_mic">microphone</string>
-    <string name="permissions_mic_uses">the prompt bar\'s mic, Voice, widgets that listen</string>
     <string name="permissions_location">location</string>
-    <string name="permissions_location_uses">approximate · widgets like the weather, while on screen · agents with omalauncher location</string>
+    <string name="permissions_location_uses">approximate · widgets like the weather, while on screen</string>
     <string name="permissions_calendar">calendar</string>
-    <string name="permissions_calendar_uses">your events, read only · calendar widgets · agents with omalauncher calendar</string>
+    <string name="permissions_calendar_uses">your events, read only · calendar widgets</string>
     <string name="permissions_call_log">call history</string>
     <string name="permissions_call_log_uses">your calls, and deleting ones you swipe away · phone apps</string>
     <string name="permissions_sms">text messages</string>
@@ -76,9 +75,7 @@
     <string name="permissions_kept_calls">kept calls</string>
     <string name="permissions_kept_calls_uses">whatsapp, messenger and, without the call log, the phone\'s calls, from their notifications · on the phone only · off forgets them</string>
     <string name="permissions_bluetooth">bluetooth</string>
-    <string name="permissions_bluetooth_uses">your AirPods\' batteries and settings · AirPods widgets · agents with omalauncher airpods</string>
-    <string name="permissions_notifications">notifications</string>
-    <string name="permissions_notifications_uses">linux while it runs, widgets that notify you</string>
+    <string name="permissions_bluetooth_uses">your AirPods\' batteries and settings · AirPods widgets</string>
     <string name="permissions_notification_access">notification access</string>
     <string name="permissions_notification_access_uses">notification dots, what\'s playing and do not disturb for widgets</string>
 
@@ -98,11 +95,7 @@
     <string name="settings_system_updates">system updates</string>
     <string name="settings_widget_updates">widgets</string>
     <!-- The updates box's section for a newer launcher, on Google Play (Play builds) or GitHub releases (GitHub builds). -->
-    <string name="settings_launcher_updates">launcher</string>
-    <string name="settings_launcher_update_available">a new Launcher-BestGSI is on Google Play</string>
-    <string name="settings_launcher_update_failed">Google Play couldn\'t update Launcher-BestGSI</string>
     <!-- The running version and the newer one on GitHub releases (GitHub builds). -->
-    <string name="settings_launcher_update_github">Launcher-BestGSI %1$s → %2$s on GitHub</string>
     <string name="settings_update_all">update all</string>
     <string name="settings_check">check</string>
     <string name="settings_update">update</string>

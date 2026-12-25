@@ -32,7 +32,7 @@
     <string name="settings_local_network">yerel ağ</string>
     <string name="settings_local_network_subtitle">widget’lar ve linux yazıcına, home assistant’a, … erişebilsin</string>
     <string name="settings_permissions">izinler</string>
-    <string name="settings_permissions_subtitle">mikrofon, konum, dosyalar, …</string>
+    <string name="settings_permissions_subtitle">konum, dosyalar, …</string>
 
     <string name="permissions_title">izinler</string>
     <string name="permissions_folders_title">telefon klasörleri</string>
@@ -42,15 +42,13 @@
     <string name="permissions_folders_remove">kaldır</string>
     <string name="permissions_folders_cant_keep">android, başlatıcının bu klasörü tutmasına izin vermedi</string>
     <string name="permissions_folders_no_picker">bu telefonda klasör seçici yok</string>
-    <string name="permissions_note">widget’lar ve ajanlar burada açık olan her şeyi kullanabilir. anahtarlar android’de: açmak izin ister, kapatmak android’in ilgili ayarlarını açar</string>
+    <string name="permissions_note">widget’lar burada açık olan her şeyi kullanabilir. anahtarlar android’de: açmak izin ister, kapatmak android’in ilgili ayarlarını açar</string>
     <string name="permissions_on">açık · %1$s</string>
     <string name="permissions_off">kapalı · %1$s</string>
-    <string name="permissions_mic">mikrofon</string>
-    <string name="permissions_mic_uses">giriş çubuğunun mikrofonu, Ses, dinleyen widget’lar</string>
     <string name="permissions_location">konum</string>
-    <string name="permissions_location_uses">yaklaşık · hava durumu gibi widget’lar, ekrandayken · omalauncher location ile ajanlar</string>
+    <string name="permissions_location_uses">yaklaşık · hava durumu gibi widget’lar, ekrandayken</string>
     <string name="permissions_calendar">takvim</string>
-    <string name="permissions_calendar_uses">etkinliklerin, salt okunur · takvim widget’ları · omalauncher calendar ile ajanlar</string>
+    <string name="permissions_calendar_uses">etkinliklerin, salt okunur · takvim widget’ları</string>
     <string name="permissions_call_log">arama geçmişi</string>
     <string name="permissions_call_log_uses">aramaların ve kaydırıp sildiklerin · telefon uygulamaları</string>
     <string name="permissions_sms">SMS</string>
@@ -66,9 +64,7 @@
     <string name="permissions_kept_calls">saklanan aramalar</string>
     <string name="permissions_kept_calls_uses">whatsapp, messenger ve arama kaydı yoksa telefonun aramaları, bildirimlerinden · yalnızca telefonda · kapatmak onları siler</string>
     <string name="permissions_bluetooth">bluetooth</string>
-    <string name="permissions_bluetooth_uses">AirPods pil durumu ve ayarları · AirPods widget’ları · omalauncher airpods ile ajanlar</string>
-    <string name="permissions_notifications">bildirimler</string>
-    <string name="permissions_notifications_uses">çalışırken linux, sana bildirim gönderen widget’lar</string>
+    <string name="permissions_bluetooth_uses">AirPods pil durumu ve ayarları · AirPods widget’ları</string>
     <string name="permissions_notification_access">bildirim erişimi</string>
     <string name="permissions_notification_access_uses">widget’lar için bildirim noktaları, çalan içerik ve rahatsız etmeyin</string>
 
@@ -86,10 +82,6 @@
     <string name="settings_retry">tekrar dene</string>
     <string name="settings_system_updates">sistem güncellemeleri</string>
     <string name="settings_widget_updates">widget’lar</string>
-    <string name="settings_launcher_updates">başlatıcı</string>
-    <string name="settings_launcher_update_available">Google Play’de yeni bir Launcher-BestGSI var</string>
-    <string name="settings_launcher_update_failed">Google Play, Launcher-BestGSI’ı güncelleyemedi</string>
-    <string name="settings_launcher_update_github">GitHub’da Launcher-BestGSI %1$s → %2$s</string>
     <string name="settings_update_all">tümünü güncelle</string>
     <string name="settings_check">kontrol et</string>
     <string name="settings_update">güncelle</string>

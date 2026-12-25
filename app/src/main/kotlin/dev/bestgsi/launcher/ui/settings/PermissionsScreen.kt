@@ -4,7 +4,6 @@ import androidx.compose.foundation.layout.padding
 import dev.bestgsi.launcher.ui.LocalPanelScrollEnd
 import android.Manifest
 import android.annotation.SuppressLint
-import android.app.NotificationManager
 import android.content.Intent
 import android.os.Build
 import android.provider.Settings
@@ -75,12 +74,7 @@ fun PermissionsScreen(
     }
     val answered = { _: Boolean -> changed() }
     val appDetails: () -> Unit = { runCatching { context.startActivity(appDetails(context)) } }
-    val notificationSettings =
-        Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
-            .putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
-            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
 
-    val askMic = rememberAskPermission(Manifest.permission.RECORD_AUDIO, then = answered)
     val askLocation = rememberAskPermission(Manifest.permission.ACCESS_COARSE_LOCATION, then = answered)
     val askCalendar = rememberAskPermission(Manifest.permission.READ_CALENDAR, then = answered)
     val askCallLog = rememberAskPermission(Manifest.permission.READ_CALL_LOG, then = answered)
@@ -91,23 +85,13 @@ fun PermissionsScreen(
     @SuppressLint("InlinedApi")
     val askBluetooth = rememberAskPermission(Manifest.permission.BLUETOOTH_CONNECT, then = answered)
 
-    @SuppressLint("InlinedApi")
-    val askNotifications = rememberAskPermission(Manifest.permission.POST_NOTIFICATIONS, notificationSettings, answered)
     val askLocalNetwork = rememberAskPermission(LocalNetwork.PERMISSION, then = answered)
 
     OverlayPanel(stringResource(R.string.permissions_title), onDismiss, contentWidth = ReadingWidth, scrollsUnderBars = true) {
         tick
         val sdk = Build.VERSION.SDK_INT
-        val notifications = context.getSystemService(NotificationManager::class.java)
         val rows =
             listOfNotNull(
-                Permission(
-                    R.string.permissions_mic,
-                    stringResource(R.string.permissions_mic_uses),
-                    context.hasPermission(Manifest.permission.RECORD_AUDIO),
-                    askMic,
-                    appDetails,
-                ),
                 Permission(
                     R.string.permissions_location,
                     stringResource(R.string.permissions_location_uses),
@@ -199,18 +183,6 @@ fun PermissionsScreen(
                 } else {
                     null
                 },
-                // Before Android 13 there's no dialog, only the launcher's notification page.
-                Permission(
-                    R.string.permissions_notifications,
-                    stringResource(R.string.permissions_notifications_uses),
-                    notifications.areNotificationsEnabled(),
-                    turnOn = {
-                        @SuppressLint("InlinedApi")
-                        val ask = sdk >= Build.VERSION_CODES.TIRAMISU && !context.hasPermission(Manifest.permission.POST_NOTIFICATIONS)
-                        if (ask) askNotifications() else runCatching { context.startActivity(notificationSettings) }
-                    },
-                    turnOff = { runCatching { context.startActivity(notificationSettings) } },
-                ),
                 if (sdk >= Build.VERSION_CODES.CINNAMON_BUN) {
                     Permission(
                         R.string.settings_local_network,

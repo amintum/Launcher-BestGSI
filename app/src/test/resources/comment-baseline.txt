@@ -112,7 +112,7 @@
 5 app/src/main/kotlin/dev/bestgsi/launcher/ui/settings/LicensesScreen.kt
 4 app/src/main/kotlin/dev/bestgsi/launcher/ui/settings/LinkComputer.kt
 1 app/src/main/kotlin/dev/bestgsi/launcher/ui/settings/LinuxScreen.kt
-2 app/src/main/kotlin/dev/bestgsi/launcher/ui/settings/PermissionsScreen.kt
+1 app/src/main/kotlin/dev/bestgsi/launcher/ui/settings/PermissionsScreen.kt
 2 app/src/main/kotlin/dev/bestgsi/launcher/ui/settings/SettingsScreen.kt
 2 app/src/main/kotlin/dev/bestgsi/launcher/ui/settings/Setup.kt
 3 app/src/main/kotlin/dev/bestgsi/launcher/ui/settings/StyleScreen.kt

@@ -33,7 +33,7 @@
     <string name="settings_local_network">rete locale</string>
     <string name="settings_local_network_subtitle">permetti a widget e linux di raggiungere la tua stampante, home assistant, …</string>
     <string name="settings_permissions">autorizzazioni</string>
-    <string name="settings_permissions_subtitle">microfono, posizione, file, …</string>
+    <string name="settings_permissions_subtitle">posizione, file, …</string>
 
     <string name="permissions_title">autorizzazioni</string>
     <string name="permissions_folders_title">cartelle del telefono</string>
@@ -43,15 +43,13 @@
     <string name="permissions_folders_remove">rimuovi</string>
     <string name="permissions_folders_cant_keep">android non ha permesso al launcher di tenere quella cartella</string>
     <string name="permissions_folders_no_picker">questo telefono non ha un selettore di cartelle</string>
-    <string name="permissions_note">widget e agenti possono usare tutto ciò che è attivo qui. gli interruttori li gestisce android: attivare chiede l’accesso, disattivare apre le relative impostazioni di android</string>
+    <string name="permissions_note">widget possono usare tutto ciò che è attivo qui. gli interruttori li gestisce android: attivare chiede l’accesso, disattivare apre le relative impostazioni di android</string>
     <string name="permissions_on">attivo · %1$s</string>
     <string name="permissions_off">non attivo · %1$s</string>
-    <string name="permissions_mic">microfono</string>
-    <string name="permissions_mic_uses">il microfono della barra di input, Voce, i widget che ascoltano</string>
     <string name="permissions_location">posizione</string>
-    <string name="permissions_location_uses">approssimativa · widget come il meteo, mentre sono sullo schermo · agenti con omalauncher location</string>
+    <string name="permissions_location_uses">approssimativa · widget come il meteo, mentre sono sullo schermo</string>
     <string name="permissions_calendar">calendario</string>
-    <string name="permissions_calendar_uses">i tuoi eventi, in sola lettura · widget calendario · agenti con omalauncher calendar</string>
+    <string name="permissions_calendar_uses">i tuoi eventi, in sola lettura · widget calendario</string>
     <string name="permissions_call_log">registro chiamate</string>
     <string name="permissions_call_log_uses">le tue chiamate, ed eliminare quelle che scorri via · app telefono</string>
     <string name="permissions_sms">SMS</string>
@@ -67,9 +65,7 @@
     <string name="permissions_kept_calls">chiamate tenute</string>
     <string name="permissions_kept_calls_uses">whatsapp, messenger e, senza il registro chiamate, quelle del telefono, dalle loro notifiche · solo sul telefono · spegnere le dimentica</string>
     <string name="permissions_bluetooth">bluetooth</string>
-    <string name="permissions_bluetooth_uses">batteria e impostazioni dei tuoi AirPods · widget AirPods · agenti con omalauncher airpods</string>
-    <string name="permissions_notifications">notifiche</string>
-    <string name="permissions_notifications_uses">linux mentre è in esecuzione, i widget che ti inviano notifiche</string>
+    <string name="permissions_bluetooth_uses">batteria e impostazioni dei tuoi AirPods · widget AirPods</string>
     <string name="permissions_notification_access">accesso alle notifiche</string>
     <string name="permissions_notification_access_uses">pallini di notifica, brano in riproduzione e non disturbare per i widget</string>
 
@@ -87,10 +83,6 @@
     <string name="settings_retry">riprova</string>
     <string name="settings_system_updates">aggiornamenti di sistema</string>
     <string name="settings_widget_updates">widget</string>
-    <string name="settings_launcher_updates">launcher</string>
-    <string name="settings_launcher_update_available">c’è un nuovo Launcher-BestGSI su Google Play</string>
-    <string name="settings_launcher_update_failed">Google Play non è riuscito ad aggiornare Launcher-BestGSI</string>
-    <string name="settings_launcher_update_github">Launcher-BestGSI %1$s → %2$s su GitHub</string>
     <string name="settings_update_all">aggiorna tutto</string>
     <string name="settings_check">controlla</string>
     <string name="settings_update">aggiorna</string>

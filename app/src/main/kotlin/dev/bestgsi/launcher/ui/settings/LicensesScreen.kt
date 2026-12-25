@@ -47,7 +47,7 @@ import dev.bestgsi.launcher.ui.keyScrolled
  */
 private class Component(
     val name: String,
-    @StringRes val use: Int,
+    @StringRes val use: Int?,
     val license: String,
     val notice: String,
     val url: String,
@@ -62,6 +62,13 @@ private const val APACHE = "apache-2.0"
 // that script pins; change them together.
 private val COMPONENTS =
     listOf(
+        Component(
+            "OmaLauncher",
+            null,
+            "mit",
+            "",
+            "https://github.com/SimonSchubert/omalauncher",
+        ),
         Component(
             "PRoot",
             R.string.licenses_use_proot,
@@ -200,7 +207,7 @@ fun LicensesScreen(onDismiss: () -> Unit) {
         LazyColumn(contentPadding = LocalPanelScrollEnd.current, verticalArrangement = Arrangement.spacedBy(8.dp)) {
             item {
                 BasicText(
-                    stringResource(R.string.licenses_header, BuildConfig.VERSION_NAME),
+                    stringResource(R.string.licenses_header),
                     style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small),
                     modifier = Modifier.padding(horizontal = 4.dp, vertical = 4.dp),
                 )
@@ -211,7 +218,8 @@ fun LicensesScreen(onDismiss: () -> Unit) {
                     Row(Modifier.clickable { open = if (expanded) null else c.name }, verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f)) {
                             BasicText(c.name, style = Mono.copy(fontSize = TextSize.Item))
-                            BasicText("${c.license} · ${stringResource(c.use)}", style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small))
+                            val subtitle = listOfNotNull(c.license, c.use?.let { stringResource(it) }).joinToString(" · ")
+                            BasicText(subtitle, style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small))
                         }
                         Symbol(if (expanded) Glyph.ChevronDown else Glyph.ChevronRight, Palette.accent, fontSize = TextSize.Title)
                     }
