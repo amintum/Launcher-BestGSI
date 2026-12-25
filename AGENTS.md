@@ -51,6 +51,22 @@ These are what CI runs (`.github/workflows/ci.yml`), apart from
   `ANDROID_SERIAL`. Use it rather than raw adb and fixed sleeps.
 - On a device, `owl-check <file>` compiles a widget and renders a preview PNG.
 
+## Upstream sync
+
+`upstream` points at https://github.com/SimonSchubert/omalauncher; `main` mirrors
+`upstream/main` and `bestgsi-cleanup` carries this fork's changes. Pull,
+merge, and verify upstream's latest commits with:
+
+```sh
+./scripts/sync-upstream.sh
+```
+
+The script requires a clean tree and a fork branch, updates `main`, merges
+`upstream/main` with a merge commit, stops on conflicts or leftover
+`dev.omalauncher` references, fetches missing native dependencies, and runs the
+gradle and sanitizer checks. Resolve conflicts keeping the BestGSI package,
+name, and fork UI choices, commit, then rerun the script. It never pushes.
+
 ## Rules the code doesn't show
 
 - **Existing installs must keep working.** The app is on Play with real users.

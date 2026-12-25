@@ -720,3 +720,5 @@
 2026-12-15 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-zh/strings_linux.xml | replaced first-run welcome title, body, and start hint text
 2026-12-15 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/test/resources/comment-baseline.txt | lowered Setup.kt comment baseline after removing its comment
 2026-12-15 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/kotlin/dev/bestgsi/launcher/widgets/WidgetEngine.kt | skipped seeding 45-terminal.owl as a default stock home widget; asset remains for addTerminalWidget
+2026-12-15 | create | /home/jre/Launcher-BestGSI/omalauncher | scripts/sync-upstream.sh | added repeatable upstream fetch, merge, branding check, dependency fetch, and full verification script
+2026-12-15 | edit | /home/jre/Launcher-BestGSI/omalauncher | AGENTS.md | documented upstream remote, main mirror, and sync-upstream.sh workflow
