@@ -726,3 +726,262 @@
 2026-12-15 | merge | /home/jre/Launcher-BestGSI/omalauncher | app/build.gradle.kts | merged upstream/main release 1.21.0 versionCode 57 changes
 2026-12-15 | merge | /home/jre/Launcher-BestGSI/omalauncher | CHANGELOG.md | merged upstream/main release 1.21.0 changelog entries
 2026-12-15 | merge+create | /home/jre/Launcher-BestGSI/omalauncher | fastlane/metadata/android/en-US/changelogs/57.txt | added by merged upstream/main release 1.21.0
+2026-12-15 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/kotlin/dev/bestgsi/launcher/ui/home/Launcher.kt | removed PromptBar from home and drawer; side rail shown only when recent apps is enabled
+2026-12-15 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/kotlin/dev/bestgsi/launcher/ui/home/Home.kt | stopped reserving prompt bar height in home keep-clear inset
+2026-12-15 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/kotlin/dev/bestgsi/launcher/ui/home/SideRail.kt | removed landscape PromptRail and its side width reservation
+2026-12-15 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/kotlin/dev/bestgsi/launcher/ui/home/AppDrawer.kt | removed prompt bar bottom padding from strip preview
+2026-12-15 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/test/resources/comment-baseline.txt | lowered SideRail.kt comment baseline after removing PromptRail
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | scripts/fetch-theme-colors.sh | bundle Tokyo Night colors and Ethereal cosmic wallpaper into assets, drop rocket wallpaper 0-liftoff from downloads
+2026-12-16 | create | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/assets/bundled/tokyo-night/colors.toml | bundled Tokyo Night default colors
+2026-12-16 | create | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/assets/bundled/tokyo-night/backgrounds/1-cosmic.webp | bundled cosmic wallpaper for Tokyo Night default
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/assets/omarchy-files.txt | regenerated release list without tokyo-night rocket wallpaper
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/assets/theme-backgrounds.txt | tokyo-night first background no longer rocket wallpaper
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/kotlin/dev/bestgsi/launcher/theme/OmarchyTheme.kt | hide tokyo-night 0-liftoff.webp rocket background
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/kotlin/dev/bestgsi/launcher/theme/ThemeStore.kt | seed bundled Tokyo Night colors and cosmic wallpaper, added applyOfflineDefaults
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/kotlin/dev/bestgsi/launcher/Runtime.kt | retry theme release download when network becomes available
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/kotlin/dev/bestgsi/launcher/ui/settings/Setup.kt | offline setup and online setup buttons with offline theme warnings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values/strings_linux.xml | added offline/online setup and theme warning strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/test/kotlin/dev/bestgsi/launcher/theme/ThemeDirsTest.kt | added test for cosmic-first backgrounds and rocket blacklist
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/kotlin/dev/bestgsi/launcher/ui/settings/SettingsScreen.kt | removed connected devices, default home app, launcher update UI, bottom chips replaced by amintum GitHub chip
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/kotlin/dev/bestgsi/launcher/ui/settings/SettingsPages.kt | dropped removed settings callbacks passed to SettingsScreen
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/kotlin/dev/bestgsi/launcher/ui/settings/LicensesScreen.kt | licenses header text only, optional use, added OmaLauncher card
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/kotlin/dev/bestgsi/launcher/Runtime.kt | removed LauncherUpdates and its check call
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/test/resources/comment-baseline.txt | refreshed comment baseline after SettingsScreen comment removals
+2026-12-16 | delete | /home/jre/Launcher-BestGSI/omalauncher | app/src/foss/kotlin/dev/bestgsi/launcher/LauncherUpdates.kt | removed launcher self-update checking
+2026-12-16 | delete | /home/jre/Launcher-BestGSI/omalauncher | app/src/play/kotlin/dev/bestgsi/launcher/LauncherUpdates.kt | removed launcher self-update checking
+2026-12-16 | delete | /home/jre/Launcher-BestGSI/omalauncher | app/src/testFoss/kotlin/dev/bestgsi/launcher/LauncherUpdatesTest.kt | removed launcher self-update checking
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-ar/strings_linux.xml | licenses header changed to Launcher-BestGSI - Amintum
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-ar/strings_settings.xml | removed launcher update strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-b+zh+Hant/strings_linux.xml | licenses header changed to Launcher-BestGSI - Amintum
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-b+zh+Hant/strings_settings.xml | removed launcher update strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-cs/strings_linux.xml | licenses header changed to Launcher-BestGSI - Amintum
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-cs/strings_settings.xml | removed launcher update strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-de/strings_linux.xml | licenses header changed to Launcher-BestGSI - Amintum
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-de/strings_settings.xml | removed launcher update strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-es/strings_linux.xml | licenses header changed to Launcher-BestGSI - Amintum
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-es/strings_settings.xml | removed launcher update strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-fa/strings_linux.xml | licenses header changed to Launcher-BestGSI - Amintum
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-fa/strings_settings.xml | removed launcher update strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-fr/strings_linux.xml | licenses header changed to Launcher-BestGSI - Amintum
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-fr/strings_settings.xml | removed launcher update strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-hu/strings_linux.xml | licenses header changed to Launcher-BestGSI - Amintum
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-hu/strings_settings.xml | removed launcher update strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-in/strings_linux.xml | licenses header changed to Launcher-BestGSI - Amintum
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-in/strings_settings.xml | removed launcher update strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-it/strings_linux.xml | licenses header changed to Launcher-BestGSI - Amintum
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-it/strings_settings.xml | removed launcher update strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-ja/strings_linux.xml | licenses header changed to Launcher-BestGSI - Amintum
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-ja/strings_settings.xml | removed launcher update strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-ko/strings_linux.xml | licenses header changed to Launcher-BestGSI - Amintum
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-ko/strings_settings.xml | removed launcher update strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-pl/strings_linux.xml | licenses header changed to Launcher-BestGSI - Amintum
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-pl/strings_settings.xml | removed launcher update strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-pt/strings_linux.xml | licenses header changed to Launcher-BestGSI - Amintum
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-pt/strings_settings.xml | removed launcher update strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-ru/strings_linux.xml | licenses header changed to Launcher-BestGSI - Amintum
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-ru/strings_settings.xml | removed launcher update strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-th/strings_linux.xml | licenses header changed to Launcher-BestGSI - Amintum
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-th/strings_settings.xml | removed launcher update strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-tr/strings_linux.xml | licenses header changed to Launcher-BestGSI - Amintum
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-tr/strings_settings.xml | removed launcher update strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-uk/strings_linux.xml | licenses header changed to Launcher-BestGSI - Amintum
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-uk/strings_settings.xml | removed launcher update strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-vi/strings_linux.xml | licenses header changed to Launcher-BestGSI - Amintum
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-vi/strings_settings.xml | removed launcher update strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-zh/strings_linux.xml | licenses header changed to Launcher-BestGSI - Amintum
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-zh/strings_settings.xml | removed launcher update strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values/strings_linux.xml | licenses header changed to Launcher-BestGSI - Amintum
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values/strings_settings.xml | removed launcher update strings; added amintum label
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/kotlin/dev/bestgsi/launcher/ui/settings/Setup.kt | online setup button greyed and disabled without internet, live connectivity callback
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/test/resources/comment-baseline.txt | refreshed comment baseline if needed
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/kotlin/dev/bestgsi/launcher/ui/settings/Setup.kt | online setup button greyed and disabled without internet, live connectivity callback
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/kotlin/dev/bestgsi/launcher/widgets/Market.kt | store catalog filtered to entries that do not need Linux
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/kotlin/dev/bestgsi/launcher/ui/store/StoreScreen.kt | removed built-in Terminal and agent tiles from store, dropped agents param
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/kotlin/dev/bestgsi/launcher/ui/settings/SettingsPages.kt | stopped passing agents to StoreScreen
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/kotlin/dev/bestgsi/launcher/widgets/WidgetEngine.kt | made needsLinux load blacklist unconditional
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/kotlin/dev/bestgsi/launcher/ui/settings/SettingsScreen.kt | removed Linux, coding agents and packages rows from settings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/kotlin/dev/bestgsi/launcher/ui/settings/SettingsPages.kt | stopped passing agents/packages/linux handlers to SettingsScreen
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/kotlin/dev/bestgsi/launcher/Runtime.kt | store label renamed to Glow Store, app store opens on widgets
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/kotlin/dev/bestgsi/launcher/widgets/WidgetServices.kt | dropped Linux apps and linux field from the app drawer data
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/kotlin/dev/bestgsi/launcher/ui/store/StoreScreen.kt | removed reviewed-from-github caption, store tabs show all with selected highlighted
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/kotlin/dev/bestgsi/launcher/ui/home/Home.kt | store opens on widgets, removed create-with-agent from empty-page invites
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/kotlin/dev/bestgsi/launcher/widgets/WidgetEngine.kt | excluded koi pond from default home seeding
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/assets/widgets/drawer.owl | removed Linux section and install-linux offer, store renamed Glow Store and opens on widgets
+2026-12-16 | new | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/assets/widgets/55-sky.owl | bundled sky time widget, 6x2, default format 6th option
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values/strings_home.xml | empty-page invite texts without agent mention
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values/strings_store.xml | added store_glow_name Glow Store
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/kotlin/dev/bestgsi/launcher/ui/home/HomeMenu.kt | removed create-with-an-agent header and widget/app/panel/wallpaper options, kept theme strip and settings button
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/kotlin/dev/bestgsi/launcher/ui/home/Home.kt | removed unused createWithLabel helper
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/kotlin/dev/bestgsi/launcher/ui/settings/PermissionsScreen.kt | removed microphone and notifications cards and their permission requests
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-ar/strings_settings.xml | removed agents wording from permissions note and descriptions, removed microphone from permissions subtitle, removed mic/notifications strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-b+zh+Hant/strings_settings.xml | removed agents wording from permissions note and descriptions, removed microphone from permissions subtitle, removed mic/notifications strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-cs/strings_settings.xml | removed agents wording from permissions note and descriptions, removed microphone from permissions subtitle, removed mic/notifications strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-de/strings_settings.xml | removed agents wording from permissions note and descriptions, removed microphone from permissions subtitle, removed mic/notifications strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-es/strings_settings.xml | removed agents wording from permissions note and descriptions, removed microphone from permissions subtitle, removed mic/notifications strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-fa/strings_settings.xml | removed agents wording from permissions note and descriptions, removed microphone from permissions subtitle, removed mic/notifications strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-fr/strings_settings.xml | removed agents wording from permissions note and descriptions, removed microphone from permissions subtitle, removed mic/notifications strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-hu/strings_settings.xml | removed agents wording from permissions note and descriptions, removed microphone from permissions subtitle, removed mic/notifications strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-in/strings_settings.xml | removed agents wording from permissions note and descriptions, removed microphone from permissions subtitle, removed mic/notifications strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-it/strings_settings.xml | removed agents wording from permissions note and descriptions, removed microphone from permissions subtitle, removed mic/notifications strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-ja/strings_settings.xml | removed agents wording from permissions note and descriptions, removed microphone from permissions subtitle, removed mic/notifications strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-ko/strings_settings.xml | removed agents wording from permissions note and descriptions, removed microphone from permissions subtitle, removed mic/notifications strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-pl/strings_settings.xml | removed agents wording from permissions note and descriptions, removed microphone from permissions subtitle, removed mic/notifications strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-pt/strings_settings.xml | removed agents wording from permissions note and descriptions, removed microphone from permissions subtitle, removed mic/notifications strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-ru/strings_settings.xml | removed agents wording from permissions note and descriptions, removed microphone from permissions subtitle, removed mic/notifications strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-th/strings_settings.xml | removed agents wording from permissions note and descriptions, removed microphone from permissions subtitle, removed mic/notifications strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-tr/strings_settings.xml | removed agents wording from permissions note and descriptions, removed microphone from permissions subtitle, removed mic/notifications strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-uk/strings_settings.xml | removed agents wording from permissions note and descriptions, removed microphone from permissions subtitle, removed mic/notifications strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-vi/strings_settings.xml | removed agents wording from permissions note and descriptions, removed microphone from permissions subtitle, removed mic/notifications strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-zh/strings_settings.xml | removed agents wording from permissions note and descriptions, removed microphone from permissions subtitle, removed mic/notifications strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values/strings_settings.xml | removed agents wording from permissions note and descriptions, removed microphone from permissions subtitle, removed mic/notifications strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/AndroidManifest.xml | removed RECORD_AUDIO, VoiceActivity, SpeakNowActivity and speech/TTS queries
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/kotlin/dev/bestgsi/launcher/Runtime.kt | removed dictation, speaker, voice session and voice launcher wiring
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/kotlin/dev/bestgsi/launcher/ui/AskPermission.kt | removed microphone and dictation permission wiring
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/kotlin/dev/bestgsi/launcher/ui/home/Home.kt | removed voice edit action and handler
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/kotlin/dev/bestgsi/launcher/ui/home/HomeMenu.kt | removed voice edit action composable
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/kotlin/dev/bestgsi/launcher/ui/home/Launcher.kt | removed voice edit handler and prompt request release
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/kotlin/dev/bestgsi/launcher/ui/home/LauncherState.kt | removed prompt request state
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/kotlin/dev/bestgsi/launcher/MainActivity.kt | removed prompt bar voice keyboard shortcut
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/kotlin/dev/bestgsi/launcher/ui/home/AppDrawer.kt | removed voice action from app drawer handlers and action words
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/kotlin/dev/bestgsi/launcher/widgets/WidgetServices.kt | removed dictation and voice action wiring
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/kotlin/dev/bestgsi/launcher/widgets/runtime/WidgetInstance.kt | removed speech source, dictation trigger and speech action support
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/kotlin/dev/bestgsi/launcher/widgets/WidgetPrompts.kt | removed edit-by-voice prompt
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/kotlin/dev/bestgsi/launcher/linux/DefaultApps.kt | removed omarchy-voice desktop entry and command
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/kotlin/dev/bestgsi/launcher/linux/CliApps.kt | removed omarchy-voice from launcher commands
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/kotlin/dev/bestgsi/launcher/linux/OpenBridge.kt | removed omarchy-voice shim and open bridge callback
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/kotlin/dev/bestgsi/launcher/linux/Agents.kt | removed Voice release hook and comment
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | owl/src/main/kotlin/dev/bestgsi/launcher/widgets/lang/Builtins.kt | removed speech action from builtins
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | owl/src/main/kotlin/dev/bestgsi/launcher/widgets/lang/Schema.kt | removed android.speech, speech action and appAction voice
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | owl/src/main/kotlin/dev/bestgsi/launcher/widgets/lang/Compiler.kt | removed speech source, speech action and dictation compilation
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | owl/src/main/kotlin/dev/bestgsi/launcher/widgets/lang/Program.kt | removed dictation flag from triggers
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | owl/src/test/kotlin/dev/bestgsi/launcher/widgets/lang/LangTest.kt | removed voice and speech language tests
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/test/kotlin/dev/bestgsi/launcher/ui/home/AppActionsTest.kt | updated app action tests without voice action
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/test/kotlin/dev/bestgsi/launcher/widgets/runtime/TouchOnlyActionsTest.kt | updated touch-only action tests without speech
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/play-permissions.txt | removed RECORD_AUDIO from play permission list
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/test/resources/comment-baseline.txt | refreshed comment baseline after removals
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/assets/widgets/drawer.owl | removed voice action labels
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/assets/widgets/strip.owl | removed voice action labels
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/assets/widgets/examples/strip-pinned.owl | removed voice action label
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/assets/widgets/docs/handlers.md | removed speech and voice action docs
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/assets/widgets/docs/android.md | removed android.speech source docs
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/assets/widgets/docs/versions.md | removed speech and voice feature notes
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/assets/widgets/docs/panels.md | removed prompt bar microphone wording
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/assets/widgets/README.md | removed speech from android docs summary
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-ar/strings.xml | removed voice/microphone strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-ar/strings_files.xml | removed voice/microphone strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-ar/strings_home.xml | removed voice/microphone strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-b+zh+Hant/strings.xml | removed voice/microphone strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-b+zh+Hant/strings_files.xml | removed voice/microphone strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-b+zh+Hant/strings_home.xml | removed voice/microphone strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-cs/strings.xml | removed voice/microphone strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-cs/strings_files.xml | removed voice/microphone strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-cs/strings_home.xml | removed voice/microphone strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-de/strings.xml | removed voice/microphone strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-de/strings_files.xml | removed voice/microphone strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-de/strings_home.xml | removed voice/microphone strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-es/strings.xml | removed voice/microphone strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-es/strings_files.xml | removed voice/microphone strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-es/strings_home.xml | removed voice/microphone strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-fa/strings.xml | removed voice/microphone strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-fa/strings_files.xml | removed voice/microphone strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-fa/strings_home.xml | removed voice/microphone strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-fr/strings.xml | removed voice/microphone strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-fr/strings_files.xml | removed voice/microphone strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-fr/strings_home.xml | removed voice/microphone strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-hu/strings.xml | removed voice/microphone strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-hu/strings_files.xml | removed voice/microphone strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-hu/strings_home.xml | removed voice/microphone strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-in/strings.xml | removed voice/microphone strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-in/strings_files.xml | removed voice/microphone strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-in/strings_home.xml | removed voice/microphone strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-it/strings.xml | removed voice/microphone strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-it/strings_files.xml | removed voice/microphone strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-it/strings_home.xml | removed voice/microphone strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-ja/strings.xml | removed voice/microphone strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-ja/strings_files.xml | removed voice/microphone strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-ja/strings_home.xml | removed voice/microphone strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-ko/strings.xml | removed voice/microphone strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-ko/strings_files.xml | removed voice/microphone strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-ko/strings_home.xml | removed voice/microphone strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-pl/strings.xml | removed voice/microphone strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-pl/strings_files.xml | removed voice/microphone strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-pl/strings_home.xml | removed voice/microphone strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-pt/strings.xml | removed voice/microphone strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-pt/strings_files.xml | removed voice/microphone strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-pt/strings_home.xml | removed voice/microphone strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-ru/strings.xml | removed voice/microphone strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-ru/strings_files.xml | removed voice/microphone strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-ru/strings_home.xml | removed voice/microphone strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-th/strings.xml | removed voice/microphone strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-th/strings_files.xml | removed voice/microphone strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-th/strings_home.xml | removed voice/microphone strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-tr/strings.xml | removed voice/microphone strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-tr/strings_files.xml | removed voice/microphone strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-tr/strings_home.xml | removed voice/microphone strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-uk/strings.xml | removed voice/microphone strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-uk/strings_files.xml | removed voice/microphone strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-uk/strings_home.xml | removed voice/microphone strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-vi/strings.xml | removed voice/microphone strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-vi/strings_files.xml | removed voice/microphone strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-vi/strings_home.xml | removed voice/microphone strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-zh/strings.xml | removed voice/microphone strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-zh/strings_files.xml | removed voice/microphone strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-zh/strings_home.xml | removed voice/microphone strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values/strings.xml | removed voice/microphone strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values/strings_files.xml | removed voice/microphone strings
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values/strings_home.xml | removed voice/microphone strings
+2026-12-16 | delete | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/kotlin/dev/bestgsi/launcher/VoiceActivity.kt | removed microphone/voice feature
+2026-12-16 | delete | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/kotlin/dev/bestgsi/launcher/SpeakNowActivity.kt | removed microphone/voice feature
+2026-12-16 | delete | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/kotlin/dev/bestgsi/launcher/ui/voice/VoiceScreen.kt | removed microphone/voice feature
+2026-12-16 | delete | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/kotlin/dev/bestgsi/launcher/ui/home/PromptBar.kt | removed microphone/voice feature
+2026-12-16 | delete | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/kotlin/dev/bestgsi/launcher/widgets/runtime/Dictation.kt | removed microphone/voice feature
+2026-12-16 | delete | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/assets/icons/voice.png | removed microphone/voice feature
+2026-12-16 | delete | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/drawable-nodpi/voice.png | removed microphone/voice feature
+2026-12-16 | delete | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/kotlin/dev/bestgsi/launcher/voice/AgentLink.kt | removed microphone/voice feature
+2026-12-16 | delete | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/kotlin/dev/bestgsi/launcher/voice/ModelFiles.kt | removed microphone/voice feature
+2026-12-16 | delete | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/kotlin/dev/bestgsi/launcher/voice/Parakeet.kt | removed microphone/voice feature
+2026-12-16 | delete | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/kotlin/dev/bestgsi/launcher/voice/ParakeetModel.kt | removed microphone/voice feature
+2026-12-16 | delete | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/kotlin/dev/bestgsi/launcher/voice/SherpaVoice.kt | removed microphone/voice feature
+2026-12-16 | delete | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/kotlin/dev/bestgsi/launcher/voice/Speaker.kt | removed microphone/voice feature
+2026-12-16 | delete | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/kotlin/dev/bestgsi/launcher/voice/Speech.kt | removed microphone/voice feature
+2026-12-16 | delete | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/kotlin/dev/bestgsi/launcher/voice/SupertonicModel.kt | removed microphone/voice feature
+2026-12-16 | delete | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/kotlin/dev/bestgsi/launcher/voice/VoiceSession.kt | removed microphone/voice feature
+2026-12-16 | delete | /home/jre/Launcher-BestGSI/omalauncher | app/src/test/kotlin/dev/bestgsi/launcher/voice/AgentLinkTest.kt | removed microphone/voice feature
+2026-12-16 | delete | /home/jre/Launcher-BestGSI/omalauncher | app/src/test/kotlin/dev/bestgsi/launcher/voice/AttachmentsTest.kt | removed microphone/voice feature
+2026-12-16 | delete | /home/jre/Launcher-BestGSI/omalauncher | app/src/test/kotlin/dev/bestgsi/launcher/voice/LoginNoticeTest.kt | removed microphone/voice feature
+2026-12-16 | delete | /home/jre/Launcher-BestGSI/omalauncher | app/src/test/kotlin/dev/bestgsi/launcher/voice/ParakeetModelTest.kt | removed microphone/voice feature
+2026-12-16 | delete | /home/jre/Launcher-BestGSI/omalauncher | app/src/test/kotlin/dev/bestgsi/launcher/voice/SherpaVoiceTest.kt | removed microphone/voice feature
+2026-12-16 | delete | /home/jre/Launcher-BestGSI/omalauncher | app/src/test/kotlin/dev/bestgsi/launcher/voice/SupertonicModelTest.kt | removed microphone/voice feature
+2026-12-16 | delete | /home/jre/Launcher-BestGSI/omalauncher | app/src/test/kotlin/dev/bestgsi/launcher/voice/YesNoTest.kt | removed microphone/voice feature
+2026-12-16 | delete | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values/strings_voice.xml | removed microphone/voice feature
+2026-12-16 | delete | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-ar/strings_voice.xml | removed microphone/voice feature
+2026-12-16 | delete | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-b+zh+Hant/strings_voice.xml | removed microphone/voice feature
+2026-12-16 | delete | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-cs/strings_voice.xml | removed microphone/voice feature
+2026-12-16 | delete | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-de/strings_voice.xml | removed microphone/voice feature
+2026-12-16 | delete | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-es/strings_voice.xml | removed microphone/voice feature
+2026-12-16 | delete | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-fa/strings_voice.xml | removed microphone/voice feature
+2026-12-16 | delete | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-fr/strings_voice.xml | removed microphone/voice feature
+2026-12-16 | delete | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-hu/strings_voice.xml | removed microphone/voice feature
+2026-12-16 | delete | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-in/strings_voice.xml | removed microphone/voice feature
+2026-12-16 | delete | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-it/strings_voice.xml | removed microphone/voice feature
+2026-12-16 | delete | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-ja/strings_voice.xml | removed microphone/voice feature
+2026-12-16 | delete | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-ko/strings_voice.xml | removed microphone/voice feature
+2026-12-16 | delete | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-pl/strings_voice.xml | removed microphone/voice feature
+2026-12-16 | delete | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-pt/strings_voice.xml | removed microphone/voice feature
+2026-12-16 | delete | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-ru/strings_voice.xml | removed microphone/voice feature
+2026-12-16 | delete | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-th/strings_voice.xml | removed microphone/voice feature
+2026-12-16 | delete | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-tr/strings_voice.xml | removed microphone/voice feature
+2026-12-16 | delete | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-uk/strings_voice.xml | removed microphone/voice feature
+2026-12-16 | delete | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-vi/strings_voice.xml | removed microphone/voice feature
+2026-12-16 | delete | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/values-zh/strings_voice.xml | removed microphone/voice feature
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/assets/widgets/drawer.owl | added expandable search button left of settings with search input strip and app search
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/assets/widgets/drawer.owl | removed ask-an-agent row and fallback from app drawer search
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | art/app-icon.svg | replaced O-and-cursor icon with Android robot head above widget tiles
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/drawable/ic_launcher_foreground.xml | replaced O-and-cursor foreground with Android robot head above widget tiles
+2026-12-16 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/res/drawable/ic_launcher_monochrome.xml | updated themed-icon silhouette to Android robot head above widget tiles
+2026-12-16 | new | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/assets/widgets/56-now-playing-plus.owl | bundled now-playing-plus widget, 6x2, page 1 order 7 below sky time
+2026-12-20 | new | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/kotlin/dev/bestgsi/launcher/theme/DeviceWallpaper.kt | sets the applied theme image as device home and lock screen wallpaper via WallpaperManager.setBitmap
+2026-12-20 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/kotlin/dev/bestgsi/launcher/theme/ThemeStore.kt | mirror applied wallpaper to device home and lock screen from showBackground and setWallpaper
+2026-12-20 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/AndroidManifest.xml | added SET_WALLPAPER permission
+2026-12-20 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/main/AndroidManifest.xml | added android:priority="1" to MainActivity HOME intent-filter so RoleManager picks it as default home
+2026-12-20 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/foss/res/xml/screen_lock.xml | set android:isAccessibilityTool="true" to suppress the accessibility warning notification
