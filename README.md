@@ -1,192 +1,137 @@
 # Launcher-BestGSI
 
-An Android home screen with the look of [Omarchy](https://omarchy.org), and an
-optional Arch Linux ARM system next to your phone apps. Launcher-BestGSI runs the
-system under proot, without root, and is its Wayland compositor: every Linux
-window opens as its own Android task, with its own card in Recents.
+An Android home screen with the look of [Omarchy](https://omarchy.org): a
+phone-first launcher built around themes, wallpapers, Android apps and OWL
+widgets you can shape to fit your phone.
 
 [Download Launcher-BestGSI from GitHub Releases](https://github.com/amintum/Launcher-BestGSI/releases/latest)
 
-<p>
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/01.png" width="24%" alt="The manga face">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/02.png" width="24%" alt="Arch Linux widgets and a terminal tile in Aetheria">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/03.png" width="24%" alt="A rocket-launch home screen in Redshift">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/04.png" width="24%" alt="Coding agent widgets in Tokyo Night">
-</p>
+Launcher-BestGSI is an **Android-only** fork of
+[Omalauncher](https://github.com/SimonSchubert/omalauncher) by Simon Schubert.
+The Linux environment, coding agents, terminal, voice input and prompt bar from
+Omalauncher are not part of this fork.
 
-<p>
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/05.png" width="24%" alt="Vantablack">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/06.png" width="24%" alt="Voice: talk to your coding agent">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/07.png" width="24%" alt="The terminal">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/08.png" width="24%" alt="The widget store">
-</p>
+Needs an arm64 phone with Android 10 or newer.
 
-- **Themes**: all 23 Omarchy themes, with their wallpapers, applied to the
-  launcher and to the Linux apps, plus the community themes from
-  [omarchy.org/themes](https://omarchy.org/themes/), or your own in
-  `~/.config/omarchy/themes`
-- **Widgets** written in OWL, a small declarative language you can edit on the
-  phone, plus a [widget store](https://github.com/SimonSchubert/omarchy-widgets)
-- **Linux, optional**: pacman and the AUR, Linux apps in their own windows,
-  terminal widgets, a file manager, and opt-in GPU acceleration on Mali and Adreno 6xx+ GPUs
-- **Coding agents**: the bar at the bottom sends a prompt to Claude Code, Codex,
-  Copilot, opencode and others, which open in a terminal
-- No account, no ads, no tracking
+## Features
 
-Needs an arm64 phone with Android 10 or newer. Without Linux, the launcher still
-has the themes, wallpapers, Android apps and the widgets that don't run commands.
+- **Themes and wallpapers**: all 23 Omarchy themes with their wallpapers, the
+  community themes from [omarchy.org/themes](https://omarchy.org/themes/), and
+  Tokyo Night with its cosmic wallpaper bundled for offline first run. The
+  applied wallpaper is set on your phone's home and lock screen too.
+- **OWL widgets**: a small declarative widget language. Stock home comes with a
+  sky time widget and the now-playing-plus widget below it, and the full widget
+  language is documented in
+  [app/src/main/assets/widgets/README.md](app/src/main/assets/widgets/README.md).
+- **Glow Store**: the widget store, opening on widgets and showing only entries
+  that work on Android, with an Android-only catalog.
+- **Android apps**: the app drawer is a widget too (`drawer.owl`) with search;
+  pin apps and shortcuts to home pages, sort them into folders, and long-press
+  any tile to edit or remove it.
+- **Files and Editor**: open, copy, move, rename and delete files from the phone
+  folders you allow, without asking for storage permission.
+- **Gestures and keyboard**: swipe up for the app drawer, swipe down for the
+  panel, and use Super+D, Super+Down and Super+1..9 on a keyboard or gamepad.
+- No account, no ads, no tracking.
 
 ## Using it
 
-The bar: the one input at the bottom of the home screen opens apps and asks
-coding agents. Focusing it opens the list of Linux and Android apps; typing
-narrows the list, and Enter opens the highlighted app or sends the text to the
-agent. Short queries that name an app open it, sentences go to the agent; Tab
-and the arrow keys move the highlight. Tap the agent's name to pick another
-installed one; the choice is saved in `~/.config/omalauncher/agent`. Hold the mic to talk and release to send, or tap it to dictate
-into the field. Speech is recognized by Android (on the device when the phone
-supports it), so only text reaches Linux.
+Home is a grid of pages of widgets and apps. Long-press a tile to select it, or
+long-press an empty spot on home for the home menu. Swipe up for the app drawer
+or swipe down for the panel; arrows, Tab, Enter/Esc and D-pad move around and
+open things, and Menu or holding Enter long-presses a tile.
 
-The app drawer is a widget too, `drawer.owl` in the widgets folder, so an
-agent can rewrite it. Here Grok sorts it into folders:
-
-<img src="art/drawer-folders.webp" width="360" alt="Grok rewrites drawer.owl, and the app drawer opens sorted into folders">
-
-### The `omalauncher` command
-
-Scripts and agents in Linux reach the phone through `omalauncher`:
-
-```sh
-omalauncher location          # approximate {lat, lon, accuracy, time}
-omalauncher calendar 7        # the events of the next 7 days (14 if not given)
-omalauncher battery           # level, charging, temperature, health...
-omalauncher airpods anc       # the connected AirPods: read them, or change a mode or setting
-omalauncher notify "build done" "all tests passed"
-omalauncher share report.pdf  # Android's share sheet, for you to pick an app
-omalauncher folders           # the phone folders you let Linux reach
-omalauncher ls Camera         # what's in one
-omalauncher get Camera/IMG_1.jpg .          # copy from one into Linux
-omalauncher put report.pdf Documents        # and back
-omalauncher pick              # Android's file picker; what you pick is copied to ~/Downloads
-omalauncher devices          # the other phones and Omarchy computers that sync with this one
-omalauncher version           # the launcher's version and the commands it has
-```
-
-It prints JSON and only uses what the launcher was already allowed: it never
-asks for a permission itself. Exit codes: 1 nothing to say (no location fix
-yet, no AirPods connected), 2 wrong arguments, 3 the launcher isn't allowed
-it, 4 the launcher isn't running or didn't answer. `omalauncher --help` has the details. The
-coding agents are told about it, so you can ask one to tell you when a long
-task is done. `phone`, its name before 0.20, still works.
+The app drawer is the bundled `drawer.owl` widget: tap the magnifying glass to
+search apps, and tap an app to open it. Its files live with the other widgets,
+and the widget store can add more widgets, faces, apps, panels and animated
+wallpapers.
 
 ### Phone files
 
-The launcher asks for no storage permission. Linux has `/sdcard`, but Android
-shows it only the files Linux saved there itself: what it puts in
-`/sdcard/Download` or `/sdcard/Documents` (pictures in `/sdcard/Pictures`), your
-other apps see too (Android 11 and newer). For your own photos, downloads and
-documents, add folders at the top of settings, permissions, in Android's folder
-picker. Files shows them under "phone folders", where you can open, copy, move,
-rename and delete files and copy them to and from Linux; agents reach them
-through the `omalauncher` commands above. Android keeps the access until you
-remove the folder there.
-
-Files also get into Linux from Android's share sheet: while Linux is installed,
-other apps' share sheets list **Linux**, and what you share there is saved in
-Linux's `~/Downloads`, where `omalauncher pick` saves what you pick. A link or
-text becomes a small `shared-<date>-<time>.txt` file.
-
-Touch input in Linux windows: tap is a left click, long press is a right
-click, drag scrolls; apps with touch support (foot, GTK) get real touch.
-
-### Keyboard and gamepad
-
-| Keys | Where | What it does |
-| --- | --- | --- |
-| Super+D | home | the app drawer |
-| Super+T | home | a terminal |
-| Super+Down | home | the swipe-down panel |
-| Super+1..9 | home | home pages |
-| Super+W | Linux window | close it |
-| Super+Esc, gamepad B | Linux window, terminal tile | leave it without closing it, since Esc itself is theirs (the gamepad's buttons stay the launcher's) |
-| Arrows, Tab, D-pad | home, drawer, panels, widgets | move between tiles and what takes taps, past the first or last tile to the next page |
-| Right / Left | widget | into its own buttons / back out to its tile |
-| Up | the bar | back to the tiles, or into the open drawer |
-| Enter (A) | tile | open it; on a terminal tile, go into it, then type into it or restart it once it has exited |
-| Menu, or hold Enter | tile | long-press it, which selects a home tile for editing |
-| Esc (B) | drawer, panel, widget screen | close it, like Back |
-| Arrows, Page Up/Down | long text (a license, a file being shared) | scroll until it has all been shown, a screenful at a time with Page Up/Down |
-| Enter, then arrows | pages screen | pick a page up by its ≡ and move it, until Enter or Esc puts it down |
-| Menu | notification in the swipe-down panel | dismiss it |
-
-Android keeps Super on its own, Super+Space, Super+A and Super+Enter for
-itself, so Omarchy's Super+Space and Super+Enter can't be used.
+The launcher asks for no storage permission. Add folders at the top of
+**Settings › Permissions** with Android's folder picker; Files shows them under
+"phone folders", where you can open, copy, move, rename and delete files. The
+Editor opens text files from them. Android keeps that access until you remove
+the folder there, and other apps only see files Android lets them see.
 
 ## Building
 
+GitHub Actions builds and signs the foss release APK on every push to `main`
+and on manual runs: the APK and `SHA256SUMS` are uploaded as run artifacts, and
+a `v*` tag also publishes a GitHub release. Download the latest from
+[Releases](https://github.com/amintum/Launcher-BestGSI/releases/latest).
+
+To build the release APK locally:
+
 ```sh
-./scripts/fetch-proot.sh          # Termux's proot, built with patches/proot -> app/src/main/jniLibs (needs bsdtar, python3)
-JAVA_HOME=<JDK 17> ./scripts/fetch-sherpa.sh  # sherpa-onnx, voice's speech recognition -> app/libs (needs unzip)
+./scripts/build-release.sh
+```
+
+The script installs/uses the pinned NDK and cmake, fetches any missing native
+dependencies, signs with the release key when `keystore.properties` is present
+(otherwise with the debug key), and prints the APK path
+(`app/build/outputs/apk/foss/release/app-foss-release.apk`), its size and its
+SHA-256.
+
+For a debug build on a connected phone:
+
+```sh
+./scripts/fetch-proot.sh
+./scripts/fetch-ghostty-vt.sh
+JAVA_HOME=<JDK 17> ./scripts/fetch-sherpa.sh
 ./gradlew :app:installFossDebug
-# optional: skip the 830 MB download on the device
-adb push ArchLinuxARM-aarch64-latest.tar.gz /sdcard/Android/data/dev.bestgsi.launcher/files/
 ```
 
 Tests: `./gradlew :owl:test :app:testFossDebugUnitTest`. `./gradlew :owl:owlJar`
 builds `owl/build/cli/owl.jar`, the checker the widget store's CI runs.
 
-In debug builds you can launch guest commands with
-`adb shell am start -n dev.bestgsi.launcher/.MainActivity --es exec foot`.
-
-- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): the compositor, rendering, GPU
-  acceleration, and how updates reach existing installs
-- [docs/RELEASING.md](docs/RELEASING.md): Play releases and store assets
 - [app/src/main/assets/widgets/README.md](app/src/main/assets/widgets/README.md):
-  the widget language
+  the OWL widget language
 - [AGENTS.md](AGENTS.md): working on the code, as a person or a coding agent:
   build and test, the rules for changes, commit style
+- [THIRD_PARTY.md](THIRD_PARTY.md): third-party material and its licenses
 
 ## Layout
 
-- `app/`: the Android app (Kotlin, Jetpack Compose, and the JNI bridge in `src/main/cpp`)
+- `app/`: the Android app (Kotlin, Jetpack Compose, and the native bridge in `src/main/cpp`)
 - `owl/`: the widget language and the `owl` command line, plain Kotlin
-- `art/`: SVG masters for the app, agent and store icons
-- `store/`: Play listing sources (screenshot frames, privacy policy)
-- `fastlane/`: the Play listing and the upload lanes
-- `scripts/`: fetching proot and theme colors, rendering icons, screenshots and widget previews
+- `art/`: SVG masters for the app and store icons
+- `scripts/`: fetching native dependencies, theme colors, rendering icons and
+  screenshots, and `build-release.sh`
+- `fastlane/`: store listing and assets
 
 ## License
 
-MIT, see [LICENSE](LICENSE), for Omalauncher's own code and artwork. The
-coding agents' logos, the symbol font and Omarchy's theme colors are not
-covered; [THIRD_PARTY.md](THIRD_PARTY.md) lists them with their sources and
-licenses. The app also ships proot (GPL-2.0, built from Termux's source with
-`patches/proot`), talloc and libandroid-shmem (LGPL-3.0 and BSD-3-Clause,
-built from source the way Termux builds them) and libghostty-vt (MIT) with what it builds in, listed in
-the app under settings › licenses.
+MIT, see [LICENSE](LICENSE), for Omalauncher's own code and artwork. The coding
+agents' logos, the symbol font and Omarchy's theme colors are not covered;
+[THIRD_PARTY.md](THIRD_PARTY.md) lists them with their sources and licenses.
+The app also ships proot (GPL-2.0, built from Termux's source with
+`patches/proot`), talloc and libandroid-shmem (LGPL-3.0 and BSD-3-Clause, built
+from source the way Termux builds them) and libghostty-vt (MIT) with what it
+builds in, listed in the app under settings › licenses.
 
 ## Credits
 
-Launcher-BestGSI is maintained by [Amintum](https://github.com/amintum). It is a fork of
-[Omalauncher](https://github.com/SimonSchubert/omalauncher) by
-[Simon Schubert](https://github.com/SimonSchubert), which it is built on and owes its
-launcher, themes, widgets, terminal, Linux support and speech engine to. Omalauncher is
-MIT licensed; the MIT license in [LICENSE](LICENSE) keeps that credit.
+Launcher-BestGSI is maintained by [Amintum](https://github.com/amintum). It is a
+fork of [Omalauncher](https://github.com/SimonSchubert/omalauncher) by
+[Simon Schubert](https://github.com/SimonSchubert), which it is built on and
+owes its launcher, themes and widget system to. Omalauncher is MIT licensed;
+the MIT license in [LICENSE](LICENSE) keeps that credit.
 
 It also uses these projects and works:
 
 - [Omarchy](https://github.com/omacom/omarchy) by David Heinemeier Hansson: the themes and their wallpapers, and the look of the launcher (MIT)
 - [omarchy-widgets](https://github.com/SimonSchubert/omarchy-widgets) by Simon Schubert: the [digital eye](https://github.com/SimonSchubert/omarchy-widgets/tree/main/faces/daniil43ru/digital-eye) wallpaper by daniil43ru (MIT)
-- [Mesa](https://mesa3d.org) and [wayland-protocols](https://gitlab.freedesktop.org/wayland/wayland-protocols): GPU acceleration for Linux apps (MIT)
-- [PRoot](https://proot-me.github.io) (Termux's fork, GPL-2.0), [talloc](https://talloc.samba.org) (LGPL-3.0) and [libandroid-shmem](https://github.com/termux/libandroid-shmem) (BSD-3-Clause): running Linux without root
-- [libghostty-vt](https://ghostty.org) by Mitchell Hashimoto and Ghostty contributors, with [simdutf](https://simdutf.github.io/simdutf/), [Highway](https://github.com/google/highway), [Wuffs](https://github.com/google/wuffs), [uucode](https://github.com/jacobsandlund/uucode) and Unicode data: the built-in terminal
-- [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) and onnxruntime: speech recognition
+- [Mesa](https://mesa3d.org) and [wayland-protocols](https://gitlab.freedesktop.org/wayland/wayland-protocols): graphics libraries included in the build (MIT)
+- [PRoot](https://proot-me.github.io) (Termux's fork, GPL-2.0), [talloc](https://talloc.samba.org) (LGPL-3.0) and [libandroid-shmem](https://github.com/termux/libandroid-shmem) (BSD-3-Clause): native components included in the build
+- [libghostty-vt](https://ghostty.org) by Mitchell Hashimoto and Ghostty contributors, with [simdutf](https://simdutf.github.io/simdutf/), [Highway](https://github.com/google/highway), [Wuffs](https://github.com/google/wuffs), [uucode](https://github.com/jacobsandlund/uucode) and Unicode data: terminal engine included in the build
+- [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) and onnxruntime: speech library included in the build
 - [Nerd Fonts](https://www.nerdfonts.com), [Weather Icons](https://erikflowers.github.io/weather-icons/), [Material Design Icons](https://pictogrammers.com/library/mdi/), Noto Sans Symbols and [JetBrains Mono](https://www.jetbrains.com/lp/mono/): fonts and symbols
 - [Compose Multiplatform](https://github.com/JetBrains/compose-multiplatform), [Android Jetpack / AndroidX](https://developer.android.com/jetpack), [ZXing](https://github.com/zxing/zxing), [Apache Commons Compress](https://commons.apache.org/proper/commons-compress/), [AndroidSVG](https://bigdansingularity.github.io/android-svg/) and [org.json](https://github.com/stleary/JSON-java): the app's libraries
 - Coding agent logos drawn from [simple-icons](https://github.com/simple-icons/simple-icons) (CC0-1.0) and [@lobehub/icons](https://github.com/lobehub/icons) (MIT); the marks belong to their owners
 
-The full notices and sources are in [THIRD_PARTY.md](THIRD_PARTY.md) and in the app under
-settings › licenses.
+The full notices and sources are in [THIRD_PARTY.md](THIRD_PARTY.md) and in the
+app under settings › licenses.
 
-Launcher-BestGSI is an independent project and is not affiliated with or endorsed
-by Omarchy, Arch Linux, or the makers of the coding agents it installs.
+Launcher-BestGSI is an independent project and is not affiliated with or
+endorsed by Omarchy or Arch Linux.

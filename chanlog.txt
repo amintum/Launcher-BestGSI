@@ -990,3 +990,4 @@
 2026-12-26 | create | /home/jre/Launcher-BestGSI/omalauncher | scripts/build-release.sh | builds the foss release APK locally, fetching missing native deps first, and prints its path, size and SHA-256
 2026-12-26 | edit | /home/jre/Launcher-BestGSI/omalauncher | .github/workflows/release.yml | builds and signs the foss release APK on GitHub Actions for every main push and tag, uploads it as artifact and attaches it to the release on v* tags
 2026-12-26 | edit | /home/jre/Launcher-BestGSI/omalauncher | app/src/test/resources/comment-baseline.txt | refreshed comment baseline after the removed comments and the new release script
+2026-12-26 | edit | /home/jre/Launcher-BestGSI/omalauncher | README.md | revamped for the Android-only launcher: features, phone files, gestures, build script and credits; removed old screenshots, Linux/agent/voice/prompt-bar docs and Play badge
