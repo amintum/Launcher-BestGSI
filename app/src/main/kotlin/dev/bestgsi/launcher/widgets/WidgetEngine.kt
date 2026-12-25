@@ -215,7 +215,7 @@ class WidgetEngine(
         changes.trySend(false)
     }
 
-    fun waitsForLinux(spec: WidgetSpec) = !linux && spec.program?.needsLinux == true
+    fun waitsForLinux(spec: WidgetSpec) = spec.program?.needsLinux == true
 
     var openScreen by mutableStateOf<String?>(null)
 
@@ -699,7 +699,7 @@ class WidgetEngine(
         instances.clear()
         for (spec in parsed) {
             val program = spec.program ?: continue
-            if (program.needsLinux && !linux) continue
+            if (program.needsLinux) continue
             val prev = previous.remove(spec.file.name)
             if (prev?.program === program) {
                 instances[spec.file.name] = prev

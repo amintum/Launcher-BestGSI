@@ -4,12 +4,10 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.text.BasicText
@@ -25,10 +23,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.res.stringResource
 import dev.bestgsi.launcher.R
 import dev.bestgsi.launcher.Runtime
-import dev.bestgsi.launcher.widgets.lang.OwlKind
-import dev.bestgsi.launcher.widgets.newOwlCommand
 import kotlinx.coroutines.launch
-import dev.bestgsi.launcher.ui.BracketAction
 import dev.bestgsi.launcher.ui.Mono
 import dev.bestgsi.launcher.ui.Palette
 import dev.bestgsi.launcher.ui.TextSize
@@ -59,26 +54,12 @@ internal fun EditAction(
 }
 
 @Composable
-internal fun VoiceEditAction(onClick: () -> Unit) {
-    val label = stringResource(R.string.home_edit_by_voice)
-    Box(
-        Modifier
-            .clickable(onClickLabel = label, onClick = onClick)
-            .semantics { contentDescription = label }
-            .padding(horizontal = 8.dp, vertical = 8.dp),
-    ) { VoiceIcon(Palette.foreground) }
-}
-
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
 fun HomeMenu(
     runtime: Runtime,
     state: LauncherState,
 ) {
     if (!state.homeMenuOpen) return
     val engine = runtime.widgets
-    val agent = runtime.agents.default
-    val linux = linuxPhase(runtime) == LinuxPhase.Installed
     val scope = rememberCoroutineScope()
 
     fun pickTheme(theme: dev.bestgsi.launcher.theme.BundledTheme) {
@@ -87,24 +68,7 @@ fun HomeMenu(
     }
     Menu(onDismiss = { state.homeMenuOpen = false }) {
         Row(Modifier.fillMaxWidth()) {
-            Column(Modifier.weight(1f).padding(start = 12.dp, end = 4.dp, top = 10.dp)) {
-                BasicText(createWithLabel(agent?.name), style = Mono.copy(fontSize = TextSize.Item))
-                FlowRow(Modifier.offset(x = (-8).dp)) {
-                    val kinds: List<Triple<Int, String, (String) -> String>> =
-                        listOf(
-                            Triple(R.string.home_create_widget, "widget") { newOwlCommand(it, OwlKind.Widget) },
-                            Triple(R.string.home_create_app, "app") { newOwlCommand(it, OwlKind.App) },
-                            Triple(R.string.home_create_panel, "panel") { newOwlCommand(it, OwlKind.Panel) },
-                            Triple(R.string.home_create_wallpaper, "wallpaper") { newOwlCommand(it, OwlKind.Wallpaper) },
-                        )
-                    for ((title, label, command) in kinds) {
-                        BracketAction(stringResource(title), Palette.accent) {
-                            state.homeMenuOpen = false
-                            if (linux) state.withAgent(runtime, "New $label", command) else state.show(SettingsPage.Linux)
-                        }
-                    }
-                }
-            }
+            Spacer(Modifier.weight(1f))
             SettingsButton(runtime) {
                 state.homeMenuOpen = false
                 state.show()

@@ -85,7 +85,6 @@ import dev.bestgsi.launcher.ui.home.AppHit
 import dev.bestgsi.launcher.ui.EmbeddedBrowser
 import dev.bestgsi.launcher.ui.home.act
 import dev.bestgsi.launcher.ui.home.actionWords
-import dev.bestgsi.launcher.ui.home.linuxHits
 import dev.bestgsi.launcher.ui.home.kind
 import dev.bestgsi.launcher.ui.home.profileKind
 import dev.bestgsi.launcher.ui.LauncherStyle
@@ -538,13 +537,13 @@ class WidgetServices(
     private fun drawer(): Value {
         val apps = runtime.androidApps
         val hits =
-            runtime.widgets.apps().sortedBy { it.name.lowercase() }.map { AppHit.Owl(it) } + linuxHits(runtime) +
+            runtime.widgets.apps().sortedBy { it.name.lowercase() }.map { AppHit.Owl(it) } +
                 apps.shortcuts.filter { !it.work }.map { AppHit.Shortcut(it) } + apps.apps.filter { !it.work }.map { AppHit.Android(it) } +
                 apps.shortcuts.filter { it.work }.map { AppHit.Shortcut(it) } + apps.apps.filter { it.work }.map { AppHit.Android(it) }
         val voice = runtime.voice.canTalk
         val list = hits.take(Builtins.MAX_LIST).map { appValue(it, voice) }
         val work = if (apps.workProfiles.isEmpty()) Null else Obj(mapOf("paused" to bool(apps.workProfiles.any { apps.paused(it) })))
-        return Obj(mapOf("apps" to Lst(list), "linux" to Str(linuxWord(runtime.bootstrap.state.value)), "monochrome" to bool(LauncherStyle.monochromeIcons), "work" to work, "updates" to Num((runtime.updates.pending?.count ?: 0).toDouble())))
+        return Obj(mapOf("apps" to Lst(list), "monochrome" to bool(LauncherStyle.monochromeIcons), "work" to work, "updates" to Num((runtime.updates.pending?.count ?: 0).toDouble())))
     }
 
     /** Android sends no broadcast when the battery's current changes, and phones disagree on its units and sign. */

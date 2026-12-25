@@ -430,7 +430,6 @@ fun HomeScreen(
                     EditBar {
                         val spec = if (item is WidgetItem) item.spec else (item as? Shortcut)?.owl?.let(engine.specs::app)
                         if (spec != null) EditAction(stringResource(R.string.home_edit)) { edit(spec) }
-                        if (spec != null && runtime.voice.canTalk) VoiceEditAction { editByVoice(spec) }
                         if (spec != null && !engine.isAgentWidget(spec)) {
                             EditAction(stringResource(R.string.home_share)) {
                                 state.editing = null
@@ -450,37 +449,21 @@ fun HomeScreen(
             onLongPressEmpty = { state.homeMenuOpen = true },
             onDoubleTap = doubleTap,
             feed = { page ->
-                val agent = runtime.agents.default?.name
                 LauncherDirection {
                 PageInvite(
                     stringResource(R.string.home_face_invite_title),
-                    agent?.let { stringResource(R.string.home_face_invite_text, it) } ?: stringResource(R.string.home_face_invite_text_no_agent),
-                    agent,
+                    stringResource(R.string.home_face_invite_text_no_agent),
                     onBrowse = { state.show(SettingsPage.FaceStore) },
-                ) {
-                    if (linuxState == LinuxPhase.Installed) {
-                        state.withAgent(runtime, "New face") { newOwlCommand(it, OwlKind.Face, page) }
-                    } else {
-                        state.show(SettingsPage.Linux)
-                    }
-                }
+                )
                 }
             },
             invite = {
-                val agent = runtime.agents.default?.name
                 LauncherDirection {
                 PageInvite(
                     stringResource(R.string.home_widget_invite_title),
-                    agent?.let { stringResource(R.string.home_widget_invite_text, it) } ?: stringResource(R.string.home_widget_invite_text_no_agent),
-                    agent,
+                    stringResource(R.string.home_widget_invite_text_no_agent),
                     onBrowse = { state.show(SettingsPage.Store) },
-                ) {
-                    if (linuxState == LinuxPhase.Installed) {
-                        state.withAgent(runtime, "New widget") { newOwlCommand(it, OwlKind.Widget) }
-                    } else {
-                        state.show(SettingsPage.Linux)
-                    }
-                }
+                )
                 }
             },
             onNoRoom = { item ->
@@ -529,9 +512,7 @@ fun HomeScreen(
 private fun PageInvite(
     title: String,
     text: String,
-    agent: String?,
     onBrowse: () -> Unit,
-    onCreate: () -> Unit,
 ) {
     Box(Modifier.fillMaxSize().padding(24.dp), contentAlignment = Alignment.Center) {
         Column(
@@ -544,16 +525,11 @@ private fun PageInvite(
             BasicText(title, style = Mono.copy(color = Palette.accent))
             BasicText(text, style = Mono)
             Column(Modifier.offset(x = (-8).dp)) {
-                BracketAction(createWithLabel(agent), Palette.accent, onClick = onCreate)
                 BracketAction(stringResource(R.string.home_browse_store), Palette.accent, onClick = onBrowse)
             }
         }
     }
 }
-
-@Composable
-internal fun createWithLabel(agent: String?): String =
-    agent?.let { stringResource(R.string.home_create_with, it.lowercase()) } ?: stringResource(R.string.home_create_with_an_agent)
 
 internal fun pagerPages(
     pages: List<Int>,

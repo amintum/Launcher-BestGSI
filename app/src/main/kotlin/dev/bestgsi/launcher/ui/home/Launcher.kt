@@ -225,7 +225,7 @@ private fun DesktopScreen(
     }
     val locked = runtime.terminals.locked
     val side = homeSide()
-    val railShown = side != null && !panelShown
+    val railShown = side != null && !panelShown && LauncherStyle.recentApps
     if (side != null && railShown && !runtime.terminals.typing) {
         CompositionLocalProvider(LocalBackdrop provides backdrop) {
             LeftToRight {
