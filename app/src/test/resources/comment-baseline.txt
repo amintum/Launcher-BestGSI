@@ -234,6 +234,7 @@
 1 owl/src/test/kotlin/dev/bestgsi/launcher/widgets/market/ShareTest.kt
 147 patches/proot/fastpath/fastpath.c
 6 scripts/autobahn.sh
+3 scripts/build-release.sh
 12 scripts/collage-captures.sh
 10 scripts/fetch-ghostty-vt.sh
 25 scripts/fetch-proot.sh
