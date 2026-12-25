@@ -66,7 +66,7 @@ private val COMPONENTS =
             "OmaLauncher",
             null,
             "mit",
-            "",
+            "by Simon Schubert",
             "https://github.com/SimonSchubert/omalauncher",
         ),
         Component(

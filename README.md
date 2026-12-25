@@ -5,7 +5,7 @@ optional Arch Linux ARM system next to your phone apps. Launcher-BestGSI runs th
 system under proot, without root, and is its Wayland compositor: every Linux
 window opens as its own Android task, with its own card in Recents.
 
-<a href="https://play.google.com/store/apps/details?id=dev.omalauncher"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" height="80"></a>
+[Download Launcher-BestGSI from GitHub Releases](https://github.com/amintum/Launcher-BestGSI/releases/latest)
 
 <p>
   <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/01.png" width="24%" alt="The manga face">
@@ -164,6 +164,29 @@ licenses. The app also ships proot (GPL-2.0, built from Termux's source with
 `patches/proot`), talloc and libandroid-shmem (LGPL-3.0 and BSD-3-Clause,
 built from source the way Termux builds them) and libghostty-vt (MIT) with what it builds in, listed in
 the app under settings › licenses.
+
+## Credits
+
+Launcher-BestGSI is maintained by [Amintum](https://github.com/amintum). It is a fork of
+[Omalauncher](https://github.com/SimonSchubert/omalauncher) by
+[Simon Schubert](https://github.com/SimonSchubert), which it is built on and owes its
+launcher, themes, widgets, terminal, Linux support and speech engine to. Omalauncher is
+MIT licensed; the MIT license in [LICENSE](LICENSE) keeps that credit.
+
+It also uses these projects and works:
+
+- [Omarchy](https://github.com/omacom/omarchy) by David Heinemeier Hansson: the themes and their wallpapers, and the look of the launcher (MIT)
+- [omarchy-widgets](https://github.com/SimonSchubert/omarchy-widgets) by Simon Schubert: the [digital eye](https://github.com/SimonSchubert/omarchy-widgets/tree/main/faces/daniil43ru/digital-eye) wallpaper by daniil43ru (MIT)
+- [Mesa](https://mesa3d.org) and [wayland-protocols](https://gitlab.freedesktop.org/wayland/wayland-protocols): GPU acceleration for Linux apps (MIT)
+- [PRoot](https://proot-me.github.io) (Termux's fork, GPL-2.0), [talloc](https://talloc.samba.org) (LGPL-3.0) and [libandroid-shmem](https://github.com/termux/libandroid-shmem) (BSD-3-Clause): running Linux without root
+- [libghostty-vt](https://ghostty.org) by Mitchell Hashimoto and Ghostty contributors, with [simdutf](https://simdutf.github.io/simdutf/), [Highway](https://github.com/google/highway), [Wuffs](https://github.com/google/wuffs), [uucode](https://github.com/jacobsandlund/uucode) and Unicode data: the built-in terminal
+- [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) and onnxruntime: speech recognition
+- [Nerd Fonts](https://www.nerdfonts.com), [Weather Icons](https://erikflowers.github.io/weather-icons/), [Material Design Icons](https://pictogrammers.com/library/mdi/), Noto Sans Symbols and [JetBrains Mono](https://www.jetbrains.com/lp/mono/): fonts and symbols
+- [Compose Multiplatform](https://github.com/JetBrains/compose-multiplatform), [Android Jetpack / AndroidX](https://developer.android.com/jetpack), [ZXing](https://github.com/zxing/zxing), [Apache Commons Compress](https://commons.apache.org/proper/commons-compress/), [AndroidSVG](https://bigdansingularity.github.io/android-svg/) and [org.json](https://github.com/stleary/JSON-java): the app's libraries
+- Coding agent logos drawn from [simple-icons](https://github.com/simple-icons/simple-icons) (CC0-1.0) and [@lobehub/icons](https://github.com/lobehub/icons) (MIT); the marks belong to their owners
+
+The full notices and sources are in [THIRD_PARTY.md](THIRD_PARTY.md) and in the app under
+settings › licenses.
 
 Launcher-BestGSI is an independent project and is not affiliated with or endorsed
 by Omarchy, Arch Linux, or the makers of the coding agents it installs.
